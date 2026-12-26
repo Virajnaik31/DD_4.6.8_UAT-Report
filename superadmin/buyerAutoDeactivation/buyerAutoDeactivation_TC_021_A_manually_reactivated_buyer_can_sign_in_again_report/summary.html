@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>buyerAutoDeactivation - Test Report</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card-bg: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 24px;
+    }
+    .container { max-width: 1200px; margin: 0 auto; }
+    .header {
+      background: var(--card-bg);
+      padding: 24px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .title h1 { margin: 0 0 6px 0; font-size: 24px; }
+    .title .meta { color: var(--text-muted); font-size: 14px; }
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 14px;
+      font-weight: 700;
+      text-transform: uppercase;
+      background: #10b98122;
+      color: #10b981;
+      border: 1px solid #10b981;
+    }
+    .section { margin-bottom: 32px; }
+    .section h2 { font-size: 18px; border-bottom: 1px solid var(--border); padding-bottom: 8px; margin-bottom: 16px; color: var(--accent); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 16px; }
+    .card {
+      background: var(--card-bg);
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .card-header { padding: 8px 12px; font-size: 12px; font-family: monospace; color: var(--text-muted); background: rgba(0,0,0,0.2); }
+    .card img { width: 100%; display: block; cursor: pointer; transition: transform 0.2s; }
+    .card img:hover { opacity: 0.95; }
+    .video-container {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      max-width: 800px;
+    }
+    video { width: 100%; display: block; }
+    .error-box pre {
+      background: #450a0a;
+      border: 1px solid #dc2626;
+      color: #fca5a5;
+      padding: 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      overflow-x: auto;
+      white-space: pre-wrap;
+    }
+    .nav-links a { color: var(--accent); text-decoration: none; margin-right: 16px; font-size: 14px; }
+    .nav-links a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="title">
+        <h1>TC_021 A manually reactivated buyer can sign in again</h1>
+        <div class="meta">Module: <strong>superadmin\buyerAutoDeactivation</strong> | Spec: <code>buyerAutoDeactivation.spec.ts</code> | Duration: <strong>149.4s</strong></div>
+      </div>
+      <div>
+        <span class="badge">passed</span>
+      </div>
+    </div>
+
+    <div class="nav-links" style="margin-bottom: 20px;">
+      <a href="index.html">📋 View Playwright Trace Report</a>
+      <a href="../../../index.html">🏠 Back to Master Dashboard</a>
+      
+      
+      
+    </div>
+
+    
+    
+    
+    
+    
+    
+      <div class="section">
+        <h2>🎥 Video Recordings</h2>
+        
+        <div class="video-container">
+          <div class="card-header">video.webm</div>
+          <video controls preload="metadata">
+            <source src="videos/video.webm" type="video/webm">
+            Your browser does not support the video tag.
+          </video>
+        </div>
+    
+      </div>
+    
+
+    <div class="section">
+      <h2>📸 Captured Screenshots (48)</h2>
+      <div class="grid">
+      <div class="card screenshot-card">
+        <div class="card-header">#1: 01_Sign_in_to_SuperAdmin.webp</div>
+        <a href="screenshots/01_Sign_in_to_SuperAdmin.webp" target="_blank">
+          <img src="screenshots/01_Sign_in_to_SuperAdmin.webp" alt="01_Sign_in_to_SuperAdmin.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#2: 02_Read_the_original_buyer_deactivation_policy.webp</div>
+        <a href="screenshots/02_Read_the_original_buyer_deactivation_policy.webp" target="_blank">
+          <img src="screenshots/02_Read_the_original_buyer_deactivation_policy.webp" alt="02_Read_the_original_buyer_deactivation_policy.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#3: 03_Find_configured_QA_buyer.webp</div>
+        <a href="screenshots/03_Find_configured_QA_buyer.webp" target="_blank">
+          <img src="screenshots/03_Find_configured_QA_buyer.webp" alt="03_Find_configured_QA_buyer.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#4: 04_Verify_the_QA_buyer_is_active.webp</div>
+        <a href="screenshots/04_Verify_the_QA_buyer_is_active.webp" target="_blank">
+          <img src="screenshots/04_Verify_the_QA_buyer_is_active.webp" alt="04_Verify_the_QA_buyer_is_active.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#5: 05_Find_configured_RM_team_member.webp</div>
+        <a href="screenshots/05_Find_configured_RM_team_member.webp" target="_blank">
+          <img src="screenshots/05_Find_configured_RM_team_member.webp" alt="05_Find_configured_RM_team_member.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#6: 06_Check_buyer_login_setup_for_the_selected_portal.webp</div>
+        <a href="screenshots/06_Check_buyer_login_setup_for_the_selected_portal.webp" target="_blank">
+          <img src="screenshots/06_Check_buyer_login_setup_for_the_selected_portal.webp" alt="06_Check_buyer_login_setup_for_the_selected_portal.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#7: 07_Register_a_buyer_login_device.webp</div>
+        <a href="screenshots/07_Register_a_buyer_login_device.webp" target="_blank">
+          <img src="screenshots/07_Register_a_buyer_login_device.webp" alt="07_Register_a_buyer_login_device.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#8: 08_Verify_buyer_credentials_with_the_login_API_before_deactivation.webp</div>
+        <a href="screenshots/08_Verify_buyer_credentials_with_the_login_API_before_deactivation.webp" target="_blank">
+          <img src="screenshots/08_Verify_buyer_credentials_with_the_login_API_before_deactivation.webp" alt="08_Verify_buyer_credentials_with_the_login_API_before_deactivation.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#9: 09_Enable_auto-deactivation_at_threshold_3.webp</div>
+        <a href="screenshots/09_Enable_auto-deactivation_at_threshold_3.webp" target="_blank">
+          <img src="screenshots/09_Enable_auto-deactivation_at_threshold_3.webp" alt="09_Enable_auto-deactivation_at_threshold_3.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#10: 10_Open_SuperAdmin_to_place_the_order_batch.webp</div>
+        <a href="screenshots/10_Open_SuperAdmin_to_place_the_order_batch.webp" target="_blank">
+          <img src="screenshots/10_Open_SuperAdmin_to_place_the_order_batch.webp" alt="10_Open_SuperAdmin_to_place_the_order_batch.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#11: 11_Create_QA_order_for_RM_confirmation.webp</div>
+        <a href="screenshots/11_Create_QA_order_for_RM_confirmation.webp" target="_blank">
+          <img src="screenshots/11_Create_QA_order_for_RM_confirmation.webp" alt="11_Create_QA_order_for_RM_confirmation.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#12: 12_Create_QA_order_for_RM_cancellation_2.webp</div>
+        <a href="screenshots/12_Create_QA_order_for_RM_cancellation_2.webp" target="_blank">
+          <img src="screenshots/12_Create_QA_order_for_RM_cancellation_2.webp" alt="12_Create_QA_order_for_RM_cancellation_2.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#13: 13_Create_QA_order_for_RM_cancellation_3.webp</div>
+        <a href="screenshots/13_Create_QA_order_for_RM_cancellation_3.webp" target="_blank">
+          <img src="screenshots/13_Create_QA_order_for_RM_cancellation_3.webp" alt="13_Create_QA_order_for_RM_cancellation_3.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#14: self_pickup_price_price_entered.webp</div>
+        <a href="screenshots/self_pickup_price_price_entered.webp" target="_blank">
+          <img src="screenshots/self_pickup_price_price_entered.webp" alt="self_pickup_price_price_entered.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#15: self_pickup_price_submission.webp</div>
+        <a href="screenshots/self_pickup_price_submission.webp" target="_blank">
+          <img src="screenshots/self_pickup_price_submission.webp" alt="self_pickup_price_submission.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#16: self_pickup_price_approval_price.webp</div>
+        <a href="screenshots/self_pickup_price_approval_price.webp" target="_blank">
+          <img src="screenshots/self_pickup_price_approval_price.webp" alt="self_pickup_price_approval_price.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#17: self_pickup_price_approval_submitted.webp</div>
+        <a href="screenshots/self_pickup_price_approval_submitted.webp" target="_blank">
+          <img src="screenshots/self_pickup_price_approval_submitted.webp" alt="self_pickup_price_approval_submitted.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#18: 14_Create_QA_order_for_RM_cancellation_4.webp</div>
+        <a href="screenshots/14_Create_QA_order_for_RM_cancellation_4.webp" target="_blank">
+          <img src="screenshots/14_Create_QA_order_for_RM_cancellation_4.webp" alt="14_Create_QA_order_for_RM_cancellation_4.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#19: 15_Sign_in_to_OFT_to_assign_the_order_batch.webp</div>
+        <a href="screenshots/15_Sign_in_to_OFT_to_assign_the_order_batch.webp" target="_blank">
+          <img src="screenshots/15_Sign_in_to_OFT_to_assign_the_order_batch.webp" alt="15_Sign_in_to_OFT_to_assign_the_order_batch.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#20: 16_OFT_confirms_assignment_U2712000192.webp</div>
+        <a href="screenshots/16_OFT_confirms_assignment_U2712000192.webp" target="_blank">
+          <img src="screenshots/16_OFT_confirms_assignment_U2712000192.webp" alt="16_OFT_confirms_assignment_U2712000192.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#21: 17_OFT_assigns_U2712000192_to_RM.webp</div>
+        <a href="screenshots/17_OFT_assigns_U2712000192_to_RM.webp" target="_blank">
+          <img src="screenshots/17_OFT_assigns_U2712000192_to_RM.webp" alt="17_OFT_assigns_U2712000192_to_RM.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#22: 18_OFT_confirms_assignment_U2712000193.webp</div>
+        <a href="screenshots/18_OFT_confirms_assignment_U2712000193.webp" target="_blank">
+          <img src="screenshots/18_OFT_confirms_assignment_U2712000193.webp" alt="18_OFT_confirms_assignment_U2712000193.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#23: 19_OFT_assigns_U2712000193_to_RM.webp</div>
+        <a href="screenshots/19_OFT_assigns_U2712000193_to_RM.webp" target="_blank">
+          <img src="screenshots/19_OFT_assigns_U2712000193_to_RM.webp" alt="19_OFT_assigns_U2712000193_to_RM.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#24: 20_OFT_confirms_assignment_U2712000194.webp</div>
+        <a href="screenshots/20_OFT_confirms_assignment_U2712000194.webp" target="_blank">
+          <img src="screenshots/20_OFT_confirms_assignment_U2712000194.webp" alt="20_OFT_confirms_assignment_U2712000194.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#25: 21_OFT_assigns_U2712000194_to_RM.webp</div>
+        <a href="screenshots/21_OFT_assigns_U2712000194_to_RM.webp" target="_blank">
+          <img src="screenshots/21_OFT_assigns_U2712000194_to_RM.webp" alt="21_OFT_assigns_U2712000194_to_RM.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#26: 22_OFT_confirms_assignment_U2712000195.webp</div>
+        <a href="screenshots/22_OFT_confirms_assignment_U2712000195.webp" target="_blank">
+          <img src="screenshots/22_OFT_confirms_assignment_U2712000195.webp" alt="22_OFT_confirms_assignment_U2712000195.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#27: 23_OFT_assigns_U2712000195_to_RM.webp</div>
+        <a href="screenshots/23_OFT_assigns_U2712000195_to_RM.webp" target="_blank">
+          <img src="screenshots/23_OFT_assigns_U2712000195_to_RM.webp" alt="23_OFT_assigns_U2712000195_to_RM.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#28: 24_Sign_in_to_RM_to_process_the_order_batch.webp</div>
+        <a href="screenshots/24_Sign_in_to_RM_to_process_the_order_batch.webp" target="_blank">
+          <img src="screenshots/24_Sign_in_to_RM_to_process_the_order_batch.webp" alt="24_Sign_in_to_RM_to_process_the_order_batch.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#29: 25_Confirm_U2712000192_through_RM.webp</div>
+        <a href="screenshots/25_Confirm_U2712000192_through_RM.webp" target="_blank">
+          <img src="screenshots/25_Confirm_U2712000192_through_RM.webp" alt="25_Confirm_U2712000192_through_RM.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#30: 01_RM_confirms_the_order_cancellation.webp</div>
+        <a href="screenshots/01_RM_confirms_the_order_cancellation.webp" target="_blank">
+          <img src="screenshots/01_RM_confirms_the_order_cancellation.webp" alt="01_RM_confirms_the_order_cancellation.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#31: 26_RM_cancels_U2712000195.webp</div>
+        <a href="screenshots/26_RM_cancels_U2712000195.webp" target="_blank">
+          <img src="screenshots/26_RM_cancels_U2712000195.webp" alt="26_RM_cancels_U2712000195.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#32: 02_RM_confirms_the_order_cancellation.webp</div>
+        <a href="screenshots/02_RM_confirms_the_order_cancellation.webp" target="_blank">
+          <img src="screenshots/02_RM_confirms_the_order_cancellation.webp" alt="02_RM_confirms_the_order_cancellation.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#33: 27_RM_cancels_U2712000194.webp</div>
+        <a href="screenshots/27_RM_cancels_U2712000194.webp" target="_blank">
+          <img src="screenshots/27_RM_cancels_U2712000194.webp" alt="27_RM_cancels_U2712000194.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#34: 03_RM_confirms_the_order_cancellation.webp</div>
+        <a href="screenshots/03_RM_confirms_the_order_cancellation.webp" target="_blank">
+          <img src="screenshots/03_RM_confirms_the_order_cancellation.webp" alt="03_RM_confirms_the_order_cancellation.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#35: 28_RM_cancels_U2712000193.webp</div>
+        <a href="screenshots/28_RM_cancels_U2712000193.webp" target="_blank">
+          <img src="screenshots/28_RM_cancels_U2712000193.webp" alt="28_RM_cancels_U2712000193.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#36: 29_Try_buyer_login_through_the_API_after_deactivation.webp</div>
+        <a href="screenshots/29_Try_buyer_login_through_the_API_after_deactivation.webp" target="_blank">
+          <img src="screenshots/29_Try_buyer_login_through_the_API_after_deactivation.webp" alt="29_Try_buyer_login_through_the_API_after_deactivation.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#37: 30_Return_to_SuperAdmin.webp</div>
+        <a href="screenshots/30_Return_to_SuperAdmin.webp" target="_blank">
+          <img src="screenshots/30_Return_to_SuperAdmin.webp" alt="30_Return_to_SuperAdmin.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#38: 31_Read_the_buyer_state_after_RM_cancellations.webp</div>
+        <a href="screenshots/31_Read_the_buyer_state_after_RM_cancellations.webp" target="_blank">
+          <img src="screenshots/31_Read_the_buyer_state_after_RM_cancellations.webp" alt="31_Read_the_buyer_state_after_RM_cancellations.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#39: 01_Buyer_Ledger_deactivation_reason.webp</div>
+        <a href="screenshots/01_Buyer_Ledger_deactivation_reason.webp" target="_blank">
+          <img src="screenshots/01_Buyer_Ledger_deactivation_reason.webp" alt="01_Buyer_Ledger_deactivation_reason.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#40: 32_Verify_the_exact_deactivation_reason_in_Buyer_Ledger.webp</div>
+        <a href="screenshots/32_Verify_the_exact_deactivation_reason_in_Buyer_Ledger.webp" target="_blank">
+          <img src="screenshots/32_Verify_the_exact_deactivation_reason_in_Buyer_Ledger.webp" alt="32_Verify_the_exact_deactivation_reason_in_Buyer_Ledger.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#41: 33_Verify_the_saved_buyer_state.webp</div>
+        <a href="screenshots/33_Verify_the_saved_buyer_state.webp" target="_blank">
+          <img src="screenshots/33_Verify_the_saved_buyer_state.webp" alt="33_Verify_the_saved_buyer_state.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#42: 02_SuperAdmin_reactivation_confirmation.webp</div>
+        <a href="screenshots/02_SuperAdmin_reactivation_confirmation.webp" target="_blank">
+          <img src="screenshots/02_SuperAdmin_reactivation_confirmation.webp" alt="02_SuperAdmin_reactivation_confirmation.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#43: 03_SuperAdmin_confirms_buyer_activation.webp</div>
+        <a href="screenshots/03_SuperAdmin_confirms_buyer_activation.webp" target="_blank">
+          <img src="screenshots/03_SuperAdmin_confirms_buyer_activation.webp" alt="03_SuperAdmin_confirms_buyer_activation.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#44: 04_Buyer_Ledger_shows_Approved.webp</div>
+        <a href="screenshots/04_Buyer_Ledger_shows_Approved.webp" target="_blank">
+          <img src="screenshots/04_Buyer_Ledger_shows_Approved.webp" alt="04_Buyer_Ledger_shows_Approved.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#45: 34_Reactivate_the_buyer_and_verify_counter_zero.webp</div>
+        <a href="screenshots/34_Reactivate_the_buyer_and_verify_counter_zero.webp" target="_blank">
+          <img src="screenshots/34_Reactivate_the_buyer_and_verify_counter_zero.webp" alt="34_Reactivate_the_buyer_and_verify_counter_zero.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#46: 35_Verify_reactivation_completed_before_the_next_run.webp</div>
+        <a href="screenshots/35_Verify_reactivation_completed_before_the_next_run.webp" target="_blank">
+          <img src="screenshots/35_Verify_reactivation_completed_before_the_next_run.webp" alt="35_Verify_reactivation_completed_before_the_next_run.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#47: 36_Verify_the_reactivated_buyer_can_log_in_through_the_API.webp</div>
+        <a href="screenshots/36_Verify_the_reactivated_buyer_can_log_in_through_the_API.webp" target="_blank">
+          <img src="screenshots/36_Verify_the_reactivated_buyer_can_log_in_through_the_API.webp" alt="36_Verify_the_reactivated_buyer_can_log_in_through_the_API.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#48: 37_Verify_the_original_buyer_deactivation_policy_after_the_run.webp</div>
+        <a href="screenshots/37_Verify_the_original_buyer_deactivation_policy_after_the_run.webp" target="_blank">
+          <img src="screenshots/37_Verify_the_original_buyer_deactivation_policy_after_the_run.webp" alt="37_Verify_the_original_buyer_deactivation_policy_after_the_run.webp" loading="lazy" />
+        </a>
+      </div>
+    </div>
+    </div>
+  </div>
+</body>
+</html>
