@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>case-048 - Test Report</title>
+  <style>
+    :root {
+      --bg: #090d16;
+      --card-bg: #111827;
+      --border: #1f2937;
+      --text: #f9fafb;
+      --text-muted: #9ca3af;
+      --accent: #38bdf8;
+      --pass: #10b981;
+      --fail: #ef4444;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 32px 24px;
+    }
+    .container { max-width: 1200px; margin: 0 auto; }
+    .header {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+    .title { font-size: 22px; font-weight: 700; margin: 0; }
+    .badge {
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      background: rgba(16, 185, 129, 0.15);
+      color: var(--pass);
+      border: 1px solid var(--pass);
+    }
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .metric-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .metric-label { font-size: 12px; color: var(--text-muted); text-transform: uppercase; margin-bottom: 4px; }
+    .metric-value { font-size: 20px; font-weight: 700; color: var(--accent); }
+    .section {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+    .section-title { font-size: 16px; font-weight: 600; margin: 0 0 16px 0; color: var(--accent); }
+    .error-box {
+      background: rgba(239, 68, 68, 0.08);
+      border: 1px solid var(--fail);
+      border-radius: 8px;
+      padding: 16px;
+      font-family: monospace;
+      font-size: 13px;
+      color: #fca5a5;
+      overflow-x: auto;
+      white-space: pre-wrap;
+    }
+    .video-container {
+      background: #000;
+      border-radius: 8px;
+      overflow: hidden;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    video { width: 100%; height: auto; display: block; }
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 16px;
+    }
+    .gallery-item {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      background: #0d131f;
+      cursor: pointer;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .gallery-item:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+    .gallery-item img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      display: block;
+    }
+    .gallery-label {
+      padding: 10px 12px;
+      font-size: 12px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .nav-links {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .nav-links a {
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+    }
+    .nav-links a:hover { text-decoration: underline; }
+    .lightbox {
+      display: none;
+      position: fixed;
+      z-index: 9999;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.85);
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+    }
+    .lightbox.active { display: flex; }
+    .lightbox-content { max-width: 90%; max-height: 85%; }
+    .lightbox-content img { max-width: 100%; max-height: 80vh; border-radius: 6px; box-shadow: 0 4px 20px rgba(0,0,0,0.5); }
+    .lightbox-caption { color: #fff; margin-top: 12px; font-size: 14px; text-align: center; }
+    .lightbox-close { position: absolute; top: 20px; right: 30px; color: #fff; font-size: 32px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="nav-links">
+      <a href="../../index.html">🏠 Back to Master Dashboard</a>
+    </div>
+
+    <div class="header">
+      <div>
+        <h1 class="title">Case 049 - Order Fulfilment Flow</h1>
+        <p style="color: var(--text-muted); font-size: 13px; margin: 4px 0 0 0;">Module: <strong>orderFulFilmentChecklist</strong> | Spec: <code>case-048.spec.ts</code></p>
+      </div>
+      <span class="badge">PASSED</span>
+    </div>
+
+    <div class="metrics">
+      <div class="metric-card">
+        <div class="metric-label">Duration</div>
+        <div class="metric-value">0.0s</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Screenshots</div>
+        <div class="metric-value">59</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Video Recording</div>
+        <div class="metric-value">Available</div>
+      </div>
+    </div>
+
+    
+
+    
+
+    
+    <div class="section">
+      <h2 class="section-title">🎥 Video Recording</h2>
+      <div class="video-container">
+        <video controls autoplay muted>
+          <source src="videos/case-048_video.webm" type="video/webm">
+          Your browser does not support the video tag.
+        </video>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2 class="section-title">📸 Captured Screenshots (59)</h2>
+      
+      <div class="gallery">
+        
+          <div class="gallery-item" onclick="openLightbox('screenshots/01_oft_order_assignment_pending_list.webp', '01_oft_order_assignment_pending_list.webp')">
+            <img src="screenshots/01_oft_order_assignment_pending_list.webp" alt="01_oft_order_assignment_pending_list.webp" loading="lazy" />
+            <div class="gallery-label">01_oft_order_assignment_pending_list.webp</div>
+          </div>
+          <div class="gallery-item" onclick="openLightbox('screenshots/01_self_pickup_price_price_entered.webp', '01_self_pickup_price_price_entered.webp')">
+            <img src="screenshots/01_self_pickup_price_price_entered.webp" alt="01_self_pickup_price_price_entered.webp" loading="lazy" />
+            <div class="gallery-label">01_self_pickup_price_price_entered.webp</div>
+          </div>
+          <div class="gallery-item" onclick="openLightbox('screenshots/02_oft_order_searched.webp', '02_oft_order_searched.webp')">
+            <img src="screenshots/02_oft_order_searched.webp" alt="02_oft_order_searched.webp" loading="lazy" />
+            <div class="gallery-label">02_oft_order_searched.webp</div>
+          </div>
+          <div class="gallery-item" onclick="openLightbox('screenshots/02_self_pickup_price_submission.webp', '02_self_pickup_price_submission.webp')">
+            <img src="screenshots/02_self_pickup_price_submission.webp" alt="02_self_pickup_price_submission.webp" loading="lazy" />
+            <div class="gallery-label">02_self_pickup_price_submission.webp</div>
+          </div>
+          <div class="gallery-item" onclick="openLightbox('screenshots/03_oft_order_details.webp', '03_oft_order_details.webp')">
+            <img src="screenshots/03_oft_order_details.webp" alt="03_oft_order_details.webp" loading="lazy" />
+            <div class="gallery-label">03_oft_order_details.webp</div>
+          </div>
+          <div class="gallery-item" onclick="openLightbox('screenshots/03_self_pickup_price_approval_price.webp', '03_self_pickup_price_approval_price.webp')">
+            <img src="screenshots/03_self_pickup_price_approval_price.webp" alt="03_self_pickup_price_approval_price.webp" loading="lazy" />
+            <div class="gallery-label">03_self_pickup_price_approval_price.webp</div>
+          </div>
+          <div class="gallery-item" onclick="openLightbox('screenshots/04_oft_assignment_form_filled.webp', '04_oft_assignment_form_filled.webp')">
+            <img src="screenshots/04_oft_assignment_form_filled.webp" alt="04_oft_assignment_form_filled.webp" loading="lazy" />
+            <div class="gallery-label">04_oft_assignment_form_filled.webp</div>
+          </div>
+          <div class="gallery-item" onclick="openLightbox('screenshots/04_self_pickup_price_approval_submitted.webp', '04_self_pickup_price_approval_submitted.webp')">
+            <img src="screenshots/04_self_pickup_price_approval_submitted.webp" alt="04_self_pickup_price_approval_submitted.webp" loading="lazy" />
+            <div class="gallery-label">04_self_pickup_price_approval_submitted.webp</div>
+          </div>
+          <div class="gallery-item" onclick="openLightbox('screenshots/05_oft_assignment_submit_popup.webp', '05_oft_assignment_submit_popup.webp')">
+            <img src="screenshots/05_oft_assignment_submit_popup.webp" alt="05_oft_assignment_submit_popup.webp" loading="lazy" />
+            <div class="gallery-label">05_oft_assignment_submit_popup.webp</div>
+          </div>
+          <div class="gallery-item" onclick="openLightbox('screenshots/06_rm_order_searched.webp', '06_rm_order_searched.webp')">
+            <img src="screenshots/06_rm_order_searched.webp" alt="06_rm_order_searched.webp" loading="lazy" />
+            <div class="gallery-label">06_rm_order_searched.webp</div>
+          </div>
+          <div class="gallery-item" onclick="openLightbox('screenshots/07_rm_order_details.webp', '07_rm_order_details.webp')">
+            <img src="screenshots/07_rm_order_details.webp" alt="07_rm_order_details.webp" loading="lazy" />
+            <div class="gallery-label">07_rm_order_details.webp</div>
+          </div>
+          <div class="gallery-item" onclick="openLightbox('screenshots/08_rm_confirmation_form_filled.webp', '08_rm_confirmation_form_filled.webp')">
+            <img src="screenshots/08_rm_confirmation_form_filled.webp" alt="08_rm_confirmation_form_filled.webp" loading="lazy" />
+            <div class="gallery-label">08_rm_confirmation_form_filled.webp</div>
+          </div>
+          <div class="gallery-item" onclick="openLightbox('screenshots/09_rm_confirmation_submit_popup.webp', '09_rm_confirmation_submit_popup.webp')">
+            <img src="screenshots/09_rm_confirmation_submit_popup.webp" alt="09_rm_confirmation_submit_popup.webp" loading="lazy" />
+            <div class="gallery-label">09_rm_confirmation_submit_popup.webp</div>
+          </div>
+          <div class="gallery-item" onclick="openLightbox('screenshots/10_act_order_searched.webp', '10_act_order_searched.webp')">
+            <img src="screenshots/10_act_order_searched.webp" alt="10_act_order_searched.webp" loading="lazy" />
+            <div class="gallery-label">10_act_order_searched.webp</div>
+          </div>
+          <div class="gallery-item" onclick="openLightbox('screenshots/11_act_order_details.webp', '11_act_order_details.webp')">
+            <img src="screenshots/11_act_order_details.webp" alt="11_act_order_details.webp" loading="lazy" />
+            <div class="gallery-label">11_act_order_details.webp</div>
+          </div>
+          <div class="gallery-item" onclick="openLightbox('screenshots/12_act_confirmation_form_filled.webp', '12_act_confirmation_form_filled.webp')">
+            <img src="screenshots/12_act_confirmation_form_filled.webp" alt="12_act_confirmation_form_filled.webp" loading="lazy" />
+            <div class="gallery-label">12_act_confirmation_form_filled.webp</div>
+          </div>
+          <div class="gallery-item" onclick="openLightbox('screenshots/13_act_confirmation_submit_popup.webp', '13_act_confirmation_submit_popup.webp')">
+            <img src="screenshots/13_act_confirmation_submit_popup.webp" alt="13_act_confirmation_submit_popup.webp" loading="lazy" />
+            <div class="gallery-label">13_act_confirmation_submit_popup.webp</div>
+          </div>
+          <div class="gallery-item" onclick="openLightbox('screenshots/14_oft_process_order_searched.webp', '14_oft_process_order_searched.webp')">
+            <img src="screenshots/14_oft_process_order_searched.webp" alt="14_oft_process_order_searched.webp" loading="lazy" />
+            <div class="gallery-label">14_oft_process_order_searched.webp</div>
+          </div>
+          <div class="gallery-item" onclick="openLightbox('screenshots/15_oft_process_order_details.webp', '15_oft_process_order_details.webp')">
+            <img src="screenshots/15_oft_process_order_details.webp" alt="15_oft_process_order_details.webp" loading="lazy" />
+            <div class="gallery-label">15_oft_process_order_details.webp</div>
+          </div>
+          <div class="gallery-item" onclick="openLightbox('screenshots/16_oft_process_form_filled.webp', '16_oft_process_form_filled.webp')">
+            <img src="screenshots/16_oft_process_form_filled.webp" alt="16_oft_process_form_filled.webp" loading="lazy" />
+            <div class="gallery-label">16_oft_process_form_filled.webp</div>
+          </div>
+          <div class="gallery-item" onclick="openLightbox('screenshots/17_generate_pickup_slip_popup.webp', '17_generate_pickup_slip_popup.webp')">
+            <img src="screenshots/17_generate_pickup_slip_popup.webp" alt="17_generate_pickup_slip_popup.webp" loading="lazy" />
+            <div class="gallery-label">17_generate_pickup_slip_popup.webp</div>
+          </div>
+          <div class="gallery-item" onclick="openLightbox('screenshots/18_oft_final_confirmed_list.webp', '18_oft_final_confirmed_list.webp')">
+            <img src="screenshots/18_oft_final_confirmed_list.webp" alt="18_oft_final_confirmed_list.webp" loading="lazy" />
+            <div class="gallery-label">18_oft_final_confirmed_list.webp</div>
+          </div>
+          <div class="gallery-item" onclick="openLightbox('screenshots/19_oft_final_confirmed_details.webp', '19_oft_final_confirmed_details.webp')">
+            <img src="screenshots/19_oft_final_confirmed_details.webp" alt="19_oft_final_confirmed_details.webp" loading="lazy" />
+            <div class="gallery-label">19_oft_final_confirmed_details.webp</div>
+          </div>
+          <div class="gallery-item" onclick="openLightbox('screenshots/20_wh_pending_orders_list.webp', '20_wh_pending_orders_list.webp')">
+            <img src="screenshots/20_wh_pending_orders_list.webp" alt="20_wh_pending_orders_list.webp" loading="lazy" />
+            <div class="gallery-label">20_wh_pending_orders_list.webp</div>
+          </div>
+          <div class="gallery-item" onclick="openLightbox('screenshots/21_wh_order_details.webp', '21_wh_order_details.webp')">
+            <img src="screenshots/21_wh_order_details.webp" alt="21_wh_order_details.webp" loading="lazy" />
+            <div class="gallery-label">21_wh_order_details.webp</div>
+          </div>
+          <div class="gallery-item" onclick="openLightbox('screenshots/22_wh_order_sections_expanded.webp', '22_wh_order_sections_expanded.webp')">
+            <img src="screenshots/22_wh_order_sections_expanded.webp" alt="22_wh_order_sections_expanded.webp" loading="lazy" />
+            <div class="gallery-label">22_wh_order_sections_expanded.webp</div>
+          </div>
+          <div class="gallery-item" onclick="openLightbox('screenshots/23_wh_product_sku_extracted.webp', '23_wh_product_sku_extracted.webp')">
+            <img src="screenshots/23_wh_product_sku_extracted.webp" alt="23_wh_product_sku_extracted.webp" loading="lazy" />
+            <div class="gallery-label">23_wh_product_sku_extracted.webp</div>
+          </div>
+          <div class="gallery-item" onclick="openLightbox('screenshots/24_stock_audit_report_284327.webp', '24_stock_audit_report_284327.webp')">
+            <img src="screenshots/24_stock_audit_report_284327.webp" alt="24_stock_audit_report_284327.webp" loading="lazy" />
+            <div class="gallery-label">24_stock_audit_report_284327.webp</div>
+          </div>
+          <div class="gallery-item" onclick="openLightbox('screenshots/25_imei_extracted_284327.webp', '25_imei_extracted_284327.webp')">
+            <img src="screenshots/25_imei_extracted_284327.webp" alt="25_imei_extracted_284327.webp" loading="lazy" />
+            <div class="gallery-label">25_imei_extracted_284327.webp</div>
+          </div>
+          <div class="gallery-item" onclick="openLightbox('screenshots/26_wh_order_details_for_imei_fill.webp', '26_wh_order_details_for_imei_fill.webp')">
+            <img src="screenshots/26_wh_order_details_for_imei_fill.webp" alt="26_wh_order_details_for_imei_fill.webp" loading="lazy" />
+            <div class="gallery-label">26_wh_order_details_for_imei_fill.webp</div>
+          </div>
+          <div class="gallery-item" onclick="openLightbox('screenshots/27_wh_imeis_filled.webp', '27_wh_imeis_filled.webp')">
+            <img src="screenshots/27_wh_imeis_filled.webp" alt="27_wh_imeis_filled.webp" loading="lazy" />
+            <div class="gallery-label">27_wh_imeis_filled.webp</div>
+          </div>
+          <div class="gallery-item" onclick="openLightbox('screenshots/28_wh_ready_to_pack_form_filled.webp', '28_wh_ready_to_pack_form_filled.webp')">
+            <img src="screenshots/28_wh_ready_to_pack_form_filled.webp" alt="28_wh_ready_to_pack_form_filled.webp" loading="lazy" />
+            <div class="gallery-label">28_wh_ready_to_pack_form_filled.webp</div>
+          </div>
+          <div class="gallery-item" onclick="openLightbox('screenshots/29_wh_submit_popup.webp', '29_wh_submit_popup.webp')">
+            <img src="screenshots/29_wh_submit_popup.webp" alt="29_wh_submit_popup.webp" loading="lazy" />
+            <div class="gallery-label">29_wh_submit_popup.webp</div>
+          </div>
+          <div class="gallery-item" onclick="openLightbox('screenshots/30_wh_processed_order_details.webp', '30_wh_processed_order_details.webp')">
+            <img src="screenshots/30_wh_processed_order_details.webp" alt="30_wh_processed_order_details.webp" loading="lazy" />
+            <div class="gallery-label">30_wh_processed_order_details.webp</div>
+          </div>
+          <div class="gallery-item" onclick="openLightbox('screenshots/31_packing_ready_to_pack_list.webp', '31_packing_ready_to_pack_list.webp')">
+            <img src="screenshots/31_packing_ready_to_pack_list.webp" alt="31_packing_ready_to_pack_list.webp" loading="lazy" />
+            <div class="gallery-label">31_packing_ready_to_pack_list.webp</div>
+          </div>
+          <div class="gallery-item" onclick="openLightbox('screenshots/32_packing_ready_to_pack_details.webp', '32_packing_ready_to_pack_details.webp')">
+            <img src="screenshots/32_packing_ready_to_pack_details.webp" alt="32_packing_ready_to_pack_details.webp" loading="lazy" />
+            <div class="gallery-label">32_packing_ready_to_pack_details.webp</div>
+          </div>
+          <div class="gallery-item" onclick="openLightbox('screenshots/33_packing_received_selected.webp', '33_packing_received_selected.webp')">
+            <img src="screenshots/33_packing_received_selected.webp" alt="33_packing_received_selected.webp" loading="lazy" />
+            <div class="gallery-label">33_packing_received_selected.webp</div>
+          </div>
+          <div class="gallery-item" onclick="openLightbox('screenshots/34_packing_received_submit_popup.webp', '34_packing_received_submit_popup.webp')">
+            <img src="screenshots/34_packing_received_submit_popup.webp" alt="34_packing_received_submit_popup.webp" loading="lazy" />
+            <div class="gallery-label">34_packing_received_submit_popup.webp</div>
+          </div>
+          <div class="gallery-item" onclick="openLightbox('screenshots/35_packing_received_for_packing_details.webp', '35_packing_received_for_packing_details.webp')">
+            <img src="screenshots/35_packing_received_for_packing_details.webp" alt="35_packing_received_for_packing_details.webp" loading="lazy" />
+            <div class="gallery-label">35_packing_received_for_packing_details.webp</div>
+          </div>
+          <div class="gallery-item" onclick="openLightbox('screenshots/36_packing_form_filled_correct_invoice.webp', '36_packing_form_filled_correct_invoice.webp')">
+            <img src="screenshots/36_packing_form_filled_correct_invoice.webp" alt="36_packing_form_filled_correct_invoice.webp" loading="lazy" />
+            <div class="gallery-label">36_packing_form_filled_correct_invoice.webp</div>
+          </div>
+          <div class="gallery-item" onclick="openLightbox('screenshots/37_packing_ready_to_ship_submit_popup.webp', '37_packing_ready_to_ship_submit_popup.webp')">
+            <img src="screenshots/37_packing_ready_to_ship_submit_popup.webp" alt="37_packing_ready_to_ship_submit_popup.webp" loading="lazy" />
+            <div class="gallery-label">37_packing_ready_to_ship_submit_popup.webp</div>
+          </div>
+          <div class="gallery-item" onclick="openLightbox('screenshots/38_packing_final_details.webp', '38_packing_final_details.webp')">
+            <img src="screenshots/38_packing_final_details.webp" alt="38_packing_final_details.webp" loading="lazy" />
+            <div class="gallery-label">38_packing_final_details.webp</div>
+          </div>
+          <div class="gallery-item" onclick="openLightbox('screenshots/39_oft_order_packed_details.webp', '39_oft_order_packed_details.webp')">
+            <img src="screenshots/39_oft_order_packed_details.webp" alt="39_oft_order_packed_details.webp" loading="lazy" />
+            <div class="gallery-label">39_oft_order_packed_details.webp</div>
+          </div>
+          <div class="gallery-item" onclick="openLightbox('screenshots/40_oft_process_remark_filled.webp', '40_oft_process_remark_filled.webp')">
+            <img src="screenshots/40_oft_process_remark_filled.webp" alt="40_oft_process_remark_filled.webp" loading="lazy" />
+            <div class="gallery-label">40_oft_process_remark_filled.webp</div>
+          </div>
+          <div class="gallery-item" onclick="openLightbox('screenshots/41_oft_process_ready_to_ship_success.webp', '41_oft_process_ready_to_ship_success.webp')">
+            <img src="screenshots/41_oft_process_ready_to_ship_success.webp" alt="41_oft_process_ready_to_ship_success.webp" loading="lazy" />
+            <div class="gallery-label">41_oft_process_ready_to_ship_success.webp</div>
+          </div>
+          <div class="gallery-item" onclick="openLightbox('screenshots/42_oft_self_pickup_manifest_checked.webp', '42_oft_self_pickup_manifest_checked.webp')">
+            <img src="screenshots/42_oft_self_pickup_manifest_checked.webp" alt="42_oft_self_pickup_manifest_checked.webp" loading="lazy" />
+            <div class="gallery-label">42_oft_self_pickup_manifest_checked.webp</div>
+          </div>
+          <div class="gallery-item" onclick="openLightbox('screenshots/43_oft_self_pickup_request_manifest_success.webp', '43_oft_self_pickup_request_manifest_success.webp')">
+            <img src="screenshots/43_oft_self_pickup_request_manifest_success.webp" alt="43_oft_self_pickup_request_manifest_success.webp" loading="lazy" />
+            <div class="gallery-label">43_oft_self_pickup_request_manifest_success.webp</div>
+          </div>
+          <div class="gallery-item" onclick="openLightbox('screenshots/44_oftmgr_manifest_requests_list.webp', '44_oftmgr_manifest_requests_list.webp')">
+            <img src="screenshots/44_oftmgr_manifest_requests_list.webp" alt="44_oftmgr_manifest_requests_list.webp" loading="lazy" />
+            <div class="gallery-label">44_oftmgr_manifest_requests_list.webp</div>
+          </div>
+          <div class="gallery-item" onclick="openLightbox('screenshots/45_oftmgr_manifest_orders_popup.webp', '45_oftmgr_manifest_orders_popup.webp')">
+            <img src="screenshots/45_oftmgr_manifest_orders_popup.webp" alt="45_oftmgr_manifest_orders_popup.webp" loading="lazy" />
+            <div class="gallery-label">45_oftmgr_manifest_orders_popup.webp</div>
+          </div>
+          <div class="gallery-item" onclick="openLightbox('screenshots/46_oftmgr_manifest_released_verified.webp', '46_oftmgr_manifest_released_verified.webp')">
+            <img src="screenshots/46_oftmgr_manifest_released_verified.webp" alt="46_oftmgr_manifest_released_verified.webp" loading="lazy" />
+            <div class="gallery-label">46_oftmgr_manifest_released_verified.webp</div>
+          </div>
+          <div class="gallery-item" onclick="openLightbox('screenshots/47_oft_print_manifest_searched.webp', '47_oft_print_manifest_searched.webp')">
+            <img src="screenshots/47_oft_print_manifest_searched.webp" alt="47_oft_print_manifest_searched.webp" loading="lazy" />
+            <div class="gallery-label">47_oft_print_manifest_searched.webp</div>
+          </div>
+          <div class="gallery-item" onclick="openLightbox('screenshots/48_oft_shipped_searched.webp', '48_oft_shipped_searched.webp')">
+            <img src="screenshots/48_oft_shipped_searched.webp" alt="48_oft_shipped_searched.webp" loading="lazy" />
+            <div class="gallery-label">48_oft_shipped_searched.webp</div>
+          </div>
+          <div class="gallery-item" onclick="openLightbox('screenshots/49_oft_shipped_success.webp', '49_oft_shipped_success.webp')">
+            <img src="screenshots/49_oft_shipped_success.webp" alt="49_oft_shipped_success.webp" loading="lazy" />
+            <div class="gallery-label">49_oft_shipped_success.webp</div>
+          </div>
+          <div class="gallery-item" onclick="openLightbox('screenshots/50_oft_order_shipped_searched.webp', '50_oft_order_shipped_searched.webp')">
+            <img src="screenshots/50_oft_order_shipped_searched.webp" alt="50_oft_order_shipped_searched.webp" loading="lazy" />
+            <div class="gallery-label">50_oft_order_shipped_searched.webp</div>
+          </div>
+          <div class="gallery-item" onclick="openLightbox('screenshots/51_oft_order_shipped_details.webp', '51_oft_order_shipped_details.webp')">
+            <img src="screenshots/51_oft_order_shipped_details.webp" alt="51_oft_order_shipped_details.webp" loading="lazy" />
+            <div class="gallery-label">51_oft_order_shipped_details.webp</div>
+          </div>
+          <div class="gallery-item" onclick="openLightbox('screenshots/52_oft_order_delivered_selected.webp', '52_oft_order_delivered_selected.webp')">
+            <img src="screenshots/52_oft_order_delivered_selected.webp" alt="52_oft_order_delivered_selected.webp" loading="lazy" />
+            <div class="gallery-label">52_oft_order_delivered_selected.webp</div>
+          </div>
+          <div class="gallery-item" onclick="openLightbox('screenshots/53_oft_order_delivered_success.webp', '53_oft_order_delivered_success.webp')">
+            <img src="screenshots/53_oft_order_delivered_success.webp" alt="53_oft_order_delivered_success.webp" loading="lazy" />
+            <div class="gallery-label">53_oft_order_delivered_success.webp</div>
+          </div>
+          <div class="gallery-item" onclick="openLightbox('screenshots/54_oft_order_delivered_list.webp', '54_oft_order_delivered_list.webp')">
+            <img src="screenshots/54_oft_order_delivered_list.webp" alt="54_oft_order_delivered_list.webp" loading="lazy" />
+            <div class="gallery-label">54_oft_order_delivered_list.webp</div>
+          </div>
+          <div class="gallery-item" onclick="openLightbox('screenshots/55_oft_order_delivered_final_details.webp', '55_oft_order_delivered_final_details.webp')">
+            <img src="screenshots/55_oft_order_delivered_final_details.webp" alt="55_oft_order_delivered_final_details.webp" loading="lazy" />
+            <div class="gallery-label">55_oft_order_delivered_final_details.webp</div>
+          </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="lightbox" class="lightbox" onclick="closeLightbox(event)">
+    <span class="lightbox-close">&times;</span>
+    <div class="lightbox-content">
+      <img id="lightbox-img" src="" alt="" />
+      <div id="lightbox-caption" class="lightbox-caption"></div>
+    </div>
+  </div>
+
+  <script>
+    function openLightbox(src, caption) {
+      const lb = document.getElementById('lightbox');
+      const img = document.getElementById('lightbox-img');
+      const cap = document.getElementById('lightbox-caption');
+      img.src = src;
+      cap.textContent = caption;
+      lb.classList.add('active');
+    }
+
+    function closeLightbox(e) {
+      if (e.target.id === 'lightbox' || e.target.classList.contains('lightbox-close')) {
+        document.getElementById('lightbox').classList.remove('active');
+      }
+    }
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        document.getElementById('lightbox').classList.remove('active');
+      }
+    });
+  </script>
+</body>
+</html>
