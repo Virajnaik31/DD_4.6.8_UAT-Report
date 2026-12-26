@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>end-to-end-surface - Test Report</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card-bg: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 24px;
+    }
+    .container { max-width: 1200px; margin: 0 auto; }
+    .header {
+      background: var(--card-bg);
+      padding: 24px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .title h1 { margin: 0 0 6px 0; font-size: 24px; }
+    .title .meta { color: var(--text-muted); font-size: 14px; }
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 14px;
+      font-weight: 700;
+      text-transform: uppercase;
+      background: #10b98122;
+      color: #10b981;
+      border: 1px solid #10b981;
+    }
+    .section { margin-bottom: 32px; }
+    .section h2 { font-size: 18px; border-bottom: 1px solid var(--border); padding-bottom: 8px; margin-bottom: 16px; color: var(--accent); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 16px; }
+    .card {
+      background: var(--card-bg);
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .card-header { padding: 8px 12px; font-size: 12px; font-family: monospace; color: var(--text-muted); background: rgba(0,0,0,0.2); }
+    .card img { width: 100%; display: block; cursor: pointer; transition: transform 0.2s; }
+    .card img:hover { opacity: 0.95; }
+    .video-container {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      max-width: 800px;
+    }
+    video { width: 100%; display: block; }
+    .error-box pre {
+      background: #450a0a;
+      border: 1px solid #dc2626;
+      color: #fca5a5;
+      padding: 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      overflow-x: auto;
+      white-space: pre-wrap;
+    }
+    .nav-links a { color: var(--accent); text-decoration: none; margin-right: 16px; font-size: 14px; }
+    .nav-links a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="title">
+        <h1>Complete the COD Surface shipment flow</h1>
+        <div class="meta">Module: <strong>orderFulfilment\delhiveryLogistics</strong> | Spec: <code>end-to-end-surface.spec.ts</code> | Duration: <strong>170.2s</strong></div>
+      </div>
+      <div>
+        <span class="badge">passed</span>
+      </div>
+    </div>
+
+    <div class="nav-links" style="margin-bottom: 20px;">
+      <a href="index.html">📋 View Playwright Trace Report</a>
+      <a href="../../../index.html">🏠 Back to Master Dashboard</a>
+      
+      
+      
+    </div>
+
+    
+    
+    
+    <div class="section">
+    <h2>Order and AWB summary</h2>
+    <ul><li>
+    <strong>Intent ID</strong> U2712000126<br>
+    
+    <strong>Payment mode</strong> COD<br>
+    <strong>Courier</strong> Delhivery B2C Surface<br>
+    
+    <strong>AWB</strong> 57635910008304
+  </li></ul>
+    <p><strong>Last completed checkpoint</strong> Verify the same order is Shipped with the same AWBN after refresh</p>
+    
+  </div>
+    
+    
+      <div class="section">
+        <h2>🎥 Video Recordings</h2>
+        
+        <div class="video-container">
+          <div class="card-header">end-to-end-surface_video.webm</div>
+          <video controls preload="metadata">
+            <source src="videos/end-to-end-surface_video.webm" type="video/webm">
+            Your browser does not support the video tag.
+          </video>
+        </div>
+    
+      </div>
+    
+
+    <div class="section">
+      <h2>📸 Captured Screenshots (24)</h2>
+      <div class="grid">
+      <div class="card screenshot-card">
+        <div class="card-header">#1: 01_place_a_fresh_order_for_one_serialized_phone_through_the_api.webp</div>
+        <a href="screenshots/01_place_a_fresh_order_for_one_serialized_phone_through_the_api.webp" target="_blank">
+          <img src="screenshots/01_place_a_fresh_order_for_one_serialized_phone_through_the_api.webp" alt="01_place_a_fresh_order_for_one_serialized_phone_through_the_api.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#2: 02_oft_find_the_exact_order_and_assign_it_to_rm.webp</div>
+        <a href="screenshots/02_oft_find_the_exact_order_and_assign_it_to_rm.webp" target="_blank">
+          <img src="screenshots/02_oft_find_the_exact_order_and_assign_it_to_rm.webp" alt="02_oft_find_the_exact_order_and_assign_it_to_rm.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#3: 03_rm_confirm_the_same_cod_order_for_delhivery.webp</div>
+        <a href="screenshots/03_rm_confirm_the_same_cod_order_for_delhivery.webp" target="_blank">
+          <img src="screenshots/03_rm_confirm_the_same_cod_order_for_delhivery.webp" alt="03_rm_confirm_the_same_cod_order_for_delhivery.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#4: 04_act_confirm_the_same_order.webp</div>
+        <a href="screenshots/04_act_confirm_the_same_order.webp" target="_blank">
+          <img src="screenshots/04_act_confirm_the_same_order.webp" alt="04_act_confirm_the_same_order.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#5: 05_oft_generate_the_pickup_slip.webp</div>
+        <a href="screenshots/05_oft_generate_the_pickup_slip.webp" target="_blank">
+          <img src="screenshots/05_oft_generate_the_pickup_slip.webp" alt="05_oft_generate_the_pickup_slip.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#6: 06_warehouse_read_sku_and_imei_quantities_for_the_same_order.webp</div>
+        <a href="screenshots/06_warehouse_read_sku_and_imei_quantities_for_the_same_order.webp" target="_blank">
+          <img src="screenshots/06_warehouse_read_sku_and_imei_quantities_for_the_same_order.webp" alt="06_warehouse_read_sku_and_imei_quantities_for_the_same_order.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#7: 07_super_admin_open_the_stock_report.webp</div>
+        <a href="screenshots/07_super_admin_open_the_stock_report.webp" target="_blank">
+          <img src="screenshots/07_super_admin_open_the_stock_report.webp" alt="07_super_admin_open_the_stock_report.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#8: 08_find_unused_stock_imeis_for_d00766.webp</div>
+        <a href="screenshots/08_find_unused_stock_imeis_for_d00766.webp" target="_blank">
+          <img src="screenshots/08_find_unused_stock_imeis_for_d00766.webp" alt="08_find_unused_stock_imeis_for_d00766.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#9: 09_switch_back_to_warehouse.webp</div>
+        <a href="screenshots/09_switch_back_to_warehouse.webp" target="_blank">
+          <img src="screenshots/09_switch_back_to_warehouse.webp" alt="09_switch_back_to_warehouse.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#10: 10_warehouse_enter_the_stocked_imeis_and_mark_ready_to_pack.webp</div>
+        <a href="screenshots/10_warehouse_enter_the_stocked_imeis_and_mark_ready_to_pack.webp" target="_blank">
+          <img src="screenshots/10_warehouse_enter_the_stocked_imeis_and_mark_ready_to_pack.webp" alt="10_warehouse_enter_the_stocked_imeis_and_mark_ready_to_pack.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#11: 11_packing_receive_the_same_order_for_packing.webp</div>
+        <a href="screenshots/11_packing_receive_the_same_order_for_packing.webp" target="_blank">
+          <img src="screenshots/11_packing_receive_the_same_order_for_packing.webp" alt="11_packing_receive_the_same_order_for_packing.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#12: 12_packing_submit_the_same_order_as_ready_to_ship.webp</div>
+        <a href="screenshots/12_packing_submit_the_same_order_as_ready_to_ship.webp" target="_blank">
+          <img src="screenshots/12_packing_submit_the_same_order_as_ready_to_ship.webp" alt="12_packing_submit_the_same_order_as_ready_to_ship.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#13: 13_oft_reopen_the_same_order_in_order_packed.webp</div>
+        <a href="screenshots/13_oft_reopen_the_same_order_in_order_packed.webp" target="_blank">
+          <img src="screenshots/13_oft_reopen_the_same_order_in_order_packed.webp" alt="13_oft_reopen_the_same_order_in_order_packed.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#14: 14_oft_order_packed_open_delhivery_availability.webp</div>
+        <a href="screenshots/14_oft_order_packed_open_delhivery_availability.webp" target="_blank">
+          <img src="screenshots/14_oft_order_packed_open_delhivery_availability.webp" alt="14_oft_order_packed_open_delhivery_availability.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#15: 15_select_delhivery_b2c_surface.webp</div>
+        <a href="screenshots/15_select_delhivery_b2c_surface.webp" target="_blank">
+          <img src="screenshots/15_select_delhivery_b2c_surface.webp" alt="15_select_delhivery_b2c_surface.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#16: 16_verify_a_fresh_awbn_is_displayed_after_ship_to.webp</div>
+        <a href="screenshots/16_verify_a_fresh_awbn_is_displayed_after_ship_to.webp" target="_blank">
+          <img src="screenshots/16_verify_a_fresh_awbn_is_displayed_after_ship_to.webp" alt="16_verify_a_fresh_awbn_is_displayed_after_ship_to.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#17: 17_download_and_attach_the_surface_label.webp</div>
+        <a href="screenshots/17_download_and_attach_the_surface_label.webp" target="_blank">
+          <img src="screenshots/17_download_and_attach_the_surface_label.webp" alt="17_download_and_attach_the_surface_label.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#18: 18_verify_the_label_belongs_to_the_generated_awbn.webp</div>
+        <a href="screenshots/18_verify_the_label_belongs_to_the_generated_awbn.webp" target="_blank">
+          <img src="screenshots/18_verify_the_label_belongs_to_the_generated_awbn.webp" alt="18_verify_the_label_belongs_to_the_generated_awbn.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#19: 19_oft_order_packed_mark_the_order_ready_to_ship.webp</div>
+        <a href="screenshots/19_oft_order_packed_mark_the_order_ready_to_ship.webp" target="_blank">
+          <img src="screenshots/19_oft_order_packed_mark_the_order_ready_to_ship.webp" alt="19_oft_order_packed_mark_the_order_ready_to_ship.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#20: 20_oft_ready_to_ship_request_the_manifest.webp</div>
+        <a href="screenshots/20_oft_ready_to_ship_request_the_manifest.webp" target="_blank">
+          <img src="screenshots/20_oft_ready_to_ship_request_the_manifest.webp" alt="20_oft_ready_to_ship_request_the_manifest.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#21: 21_oft_manager_release_the_manifest_for_the_same_order.webp</div>
+        <a href="screenshots/21_oft_manager_release_the_manifest_for_the_same_order.webp" target="_blank">
+          <img src="screenshots/21_oft_manager_release_the_manifest_for_the_same_order.webp" alt="21_oft_manager_release_the_manifest_for_the_same_order.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#22: 22_oft_print_the_released_manifest.webp</div>
+        <a href="screenshots/22_oft_print_the_released_manifest.webp" target="_blank">
+          <img src="screenshots/22_oft_print_the_released_manifest.webp" alt="22_oft_print_the_released_manifest.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#23: 23_oft_pickup_scheduled_mark_the_order_as_shipped.webp</div>
+        <a href="screenshots/23_oft_pickup_scheduled_mark_the_order_as_shipped.webp" target="_blank">
+          <img src="screenshots/23_oft_pickup_scheduled_mark_the_order_as_shipped.webp" alt="23_oft_pickup_scheduled_mark_the_order_as_shipped.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#24: 24_verify_the_same_order_is_shipped_with_the_same_awbn_after_refresh.webp</div>
+        <a href="screenshots/24_verify_the_same_order_is_shipped_with_the_same_awbn_after_refresh.webp" target="_blank">
+          <img src="screenshots/24_verify_the_same_order_is_shipped_with_the_same_awbn_after_refresh.webp" alt="24_verify_the_same_order_is_shipped_with_the_same_awbn_after_refresh.webp" loading="lazy" />
+        </a>
+      </div>
+    </div>
+    </div>
+  </div>
+</body>
+</html>
