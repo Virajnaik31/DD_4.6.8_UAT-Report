@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>01-approve-stock-gt-0 - Test Report</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card-bg: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 24px;
+    }
+    .container { max-width: 1200px; margin: 0 auto; }
+    .header {
+      background: var(--card-bg);
+      padding: 24px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .title h1 { margin: 0 0 6px 0; font-size: 24px; }
+    .title .meta { color: var(--text-muted); font-size: 14px; }
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 14px;
+      font-weight: 700;
+      text-transform: uppercase;
+      background: #10b98122;
+      color: #10b981;
+      border: 1px solid #10b981;
+    }
+    .section { margin-bottom: 32px; }
+    .section h2 { font-size: 18px; border-bottom: 1px solid var(--border); padding-bottom: 8px; margin-bottom: 16px; color: var(--accent); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 16px; }
+    .card {
+      background: var(--card-bg);
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .card-header { padding: 8px 12px; font-size: 12px; font-family: monospace; color: var(--text-muted); background: rgba(0,0,0,0.2); }
+    .card img { width: 100%; display: block; cursor: pointer; transition: transform 0.2s; }
+    .card img:hover { opacity: 0.95; }
+    .video-container {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      max-width: 800px;
+    }
+    video { width: 100%; display: block; }
+    .error-box pre {
+      background: #450a0a;
+      border: 1px solid #dc2626;
+      color: #fca5a5;
+      padding: 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      overflow-x: auto;
+      white-space: pre-wrap;
+    }
+    .nav-links a { color: var(--accent); text-decoration: none; margin-right: 16px; font-size: 14px; }
+    .nav-links a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="title">
+        <h1>01 Approve IMEI Deletion when available stock is greater than 0 (5 -> 4)</h1>
+        <div class="meta">Module: <strong>CMT\imeiDeletionIndividual\positive</strong> | Spec: <code>01-approve-stock-gt-0.spec.ts</code> | Duration: <strong>97.0s</strong></div>
+      </div>
+      <div>
+        <span class="badge">passed</span>
+      </div>
+    </div>
+
+    <div class="nav-links" style="margin-bottom: 20px;">
+      <a href="index.html">📋 View Playwright Trace Report</a>
+      <a href="../../../../index.html">🏠 Back to Master Dashboard</a>
+      
+      
+      
+    </div>
+
+    
+    
+    
+    
+    
+    
+      <div class="section">
+        <h2>🎥 Video Recordings</h2>
+        
+        <div class="video-container">
+          <div class="card-header">01-approve-stock-gt-0_video.webm</div>
+          <video controls preload="metadata">
+            <source src="videos/01-approve-stock-gt-0_video.webm" type="video/webm">
+            Your browser does not support the video tag.
+          </video>
+        </div>
+    
+      </div>
+    
+
+    <div class="section">
+      <h2>📸 Captured Screenshots (21)</h2>
+      <div class="grid">
+      <div class="card screenshot-card">
+        <div class="card-header">#1: 01_01_signed_in.webp</div>
+        <a href="screenshots/01_01_signed_in.webp" target="_blank">
+          <img src="screenshots/01_01_signed_in.webp" alt="01_01_signed_in.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#2: 02_01_product_details_entered.webp</div>
+        <a href="screenshots/02_01_product_details_entered.webp" target="_blank">
+          <img src="screenshots/02_01_product_details_entered.webp" alt="02_01_product_details_entered.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#3: 03_01_product_created.webp</div>
+        <a href="screenshots/03_01_product_created.webp" target="_blank">
+          <img src="screenshots/03_01_product_created.webp" alt="03_01_product_created.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#4: 04_01_product_under_review.webp</div>
+        <a href="screenshots/04_01_product_under_review.webp" target="_blank">
+          <img src="screenshots/04_01_product_under_review.webp" alt="04_01_product_under_review.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#5: 05_01_product_approved.webp</div>
+        <a href="screenshots/05_01_product_approved.webp" target="_blank">
+          <img src="screenshots/05_01_product_approved.webp" alt="05_01_product_approved.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#6: 06_01_stock_and_pricing_entered.webp</div>
+        <a href="screenshots/06_01_stock_and_pricing_entered.webp" target="_blank">
+          <img src="screenshots/06_01_stock_and_pricing_entered.webp" alt="06_01_stock_and_pricing_entered.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#7: 07_01_stock_imeis_entered.webp</div>
+        <a href="screenshots/07_01_stock_imeis_entered.webp" target="_blank">
+          <img src="screenshots/07_01_stock_imeis_entered.webp" alt="07_01_stock_imeis_entered.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#8: 08_01_stock_and_imeis_submitted.webp</div>
+        <a href="screenshots/08_01_stock_and_imeis_submitted.webp" target="_blank">
+          <img src="screenshots/08_01_stock_and_imeis_submitted.webp" alt="08_01_stock_and_imeis_submitted.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#9: 09_01_listing_under_review.webp</div>
+        <a href="screenshots/09_01_listing_under_review.webp" target="_blank">
+          <img src="screenshots/09_01_listing_under_review.webp" alt="09_01_listing_under_review.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#10: 10_01_listing_approved.webp</div>
+        <a href="screenshots/10_01_listing_approved.webp" target="_blank">
+          <img src="screenshots/10_01_listing_approved.webp" alt="10_01_listing_approved.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#11: 11_01_stock_audit_D528452_5_stock_5_imeis.webp</div>
+        <a href="screenshots/11_01_stock_audit_D528452_5_stock_5_imeis.webp" target="_blank">
+          <img src="screenshots/11_01_stock_audit_D528452_5_stock_5_imeis.webp" alt="11_01_stock_audit_D528452_5_stock_5_imeis.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#12: 12_01_deletion_request_1_confirmation.webp</div>
+        <a href="screenshots/12_01_deletion_request_1_confirmation.webp" target="_blank">
+          <img src="screenshots/12_01_deletion_request_1_confirmation.webp" alt="12_01_deletion_request_1_confirmation.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#13: 13_01_deletion_request_1_submitted.webp</div>
+        <a href="screenshots/13_01_deletion_request_1_submitted.webp" target="_blank">
+          <img src="screenshots/13_01_deletion_request_1_submitted.webp" alt="13_01_deletion_request_1_submitted.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#14: 14_01_stock_audit_D528452_4_stock_5_imeis.webp</div>
+        <a href="screenshots/14_01_stock_audit_D528452_4_stock_5_imeis.webp" target="_blank">
+          <img src="screenshots/14_01_stock_audit_D528452_4_stock_5_imeis.webp" alt="14_01_stock_audit_D528452_4_stock_5_imeis.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#15: 15_01_requests_D528452_pending_1.webp</div>
+        <a href="screenshots/15_01_requests_D528452_pending_1.webp" target="_blank">
+          <img src="screenshots/15_01_requests_D528452_pending_1.webp" alt="15_01_requests_D528452_pending_1.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#16: 16_01_pending_request.webp</div>
+        <a href="screenshots/16_01_pending_request.webp" target="_blank">
+          <img src="screenshots/16_01_pending_request.webp" alt="16_01_pending_request.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#17: 17_01_approval_confirmation.webp</div>
+        <a href="screenshots/17_01_approval_confirmation.webp" target="_blank">
+          <img src="screenshots/17_01_approval_confirmation.webp" alt="17_01_approval_confirmation.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#18: 18_01_request_result.webp</div>
+        <a href="screenshots/18_01_request_result.webp" target="_blank">
+          <img src="screenshots/18_01_request_result.webp" alt="18_01_request_result.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#19: 19_01_requests_D528452_pending_0.webp</div>
+        <a href="screenshots/19_01_requests_D528452_pending_0.webp" target="_blank">
+          <img src="screenshots/19_01_requests_D528452_pending_0.webp" alt="19_01_requests_D528452_pending_0.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#20: 20_01_approved.webp</div>
+        <a href="screenshots/20_01_approved.webp" target="_blank">
+          <img src="screenshots/20_01_approved.webp" alt="20_01_approved.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#21: 21_01_stock_audit_D528452_4_stock_4_imeis.webp</div>
+        <a href="screenshots/21_01_stock_audit_D528452_4_stock_4_imeis.webp" target="_blank">
+          <img src="screenshots/21_01_stock_audit_D528452_4_stock_4_imeis.webp" alt="21_01_stock_audit_D528452_4_stock_4_imeis.webp" loading="lazy" />
+        </a>
+      </div>
+    </div>
+    </div>
+  </div>
+</body>
+</html>

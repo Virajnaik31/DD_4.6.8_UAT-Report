@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>09-mixed-deletion-decisions - Test Report</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card-bg: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 24px;
+    }
+    .container { max-width: 1200px; margin: 0 auto; }
+    .header {
+      background: var(--card-bg);
+      padding: 24px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .title h1 { margin: 0 0 6px 0; font-size: 24px; }
+    .title .meta { color: var(--text-muted); font-size: 14px; }
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 14px;
+      font-weight: 700;
+      text-transform: uppercase;
+      background: #10b98122;
+      color: #10b981;
+      border: 1px solid #10b981;
+    }
+    .section { margin-bottom: 32px; }
+    .section h2 { font-size: 18px; border-bottom: 1px solid var(--border); padding-bottom: 8px; margin-bottom: 16px; color: var(--accent); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 16px; }
+    .card {
+      background: var(--card-bg);
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .card-header { padding: 8px 12px; font-size: 12px; font-family: monospace; color: var(--text-muted); background: rgba(0,0,0,0.2); }
+    .card img { width: 100%; display: block; cursor: pointer; transition: transform 0.2s; }
+    .card img:hover { opacity: 0.95; }
+    .video-container {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      max-width: 800px;
+    }
+    video { width: 100%; display: block; }
+    .error-box pre {
+      background: #450a0a;
+      border: 1px solid #dc2626;
+      color: #fca5a5;
+      padding: 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      overflow-x: auto;
+      white-space: pre-wrap;
+    }
+    .nav-links a { color: var(--accent); text-decoration: none; margin-right: 16px; font-size: 14px; }
+    .nav-links a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="title">
+        <h1>09 Rejecting five of ten deletion requests preserves those IMEIs</h1>
+        <div class="meta">Module: <strong>CMT\imeiDeletionIndividual\negative</strong> | Spec: <code>09-mixed-deletion-decisions.spec.ts</code> | Duration: <strong>232.8s</strong></div>
+      </div>
+      <div>
+        <span class="badge">passed</span>
+      </div>
+    </div>
+
+    <div class="nav-links" style="margin-bottom: 20px;">
+      
+      <a href="../../../../index.html">🏠 Back to Master Dashboard</a>
+      
+      
+      
+    </div>
+
+    
+    
+    
+    
+    
+    
+      <div class="section">
+        <h2>🎥 Video Recordings</h2>
+        
+        <div class="video-container">
+          <div class="card-header">09-mixed-deletion-decisions_video.webm</div>
+          <video controls preload="metadata">
+            <source src="videos/09-mixed-deletion-decisions_video.webm" type="video/webm">
+            Your browser does not support the video tag.
+          </video>
+        </div>
+    
+      </div>
+    
+
+    <div class="section">
+      <h2>📸 Captured Screenshots (49)</h2>
+      <div class="grid">
+      <div class="card screenshot-card">
+        <div class="card-header">#1: 01_09_signed_in.webp</div>
+        <a href="screenshots/01_09_signed_in.webp" target="_blank">
+          <img src="screenshots/01_09_signed_in.webp" alt="01_09_signed_in.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#2: 02_09_product_details_entered.webp</div>
+        <a href="screenshots/02_09_product_details_entered.webp" target="_blank">
+          <img src="screenshots/02_09_product_details_entered.webp" alt="02_09_product_details_entered.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#3: 03_09_product_created.webp</div>
+        <a href="screenshots/03_09_product_created.webp" target="_blank">
+          <img src="screenshots/03_09_product_created.webp" alt="03_09_product_created.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#4: 04_09_product_under_review.webp</div>
+        <a href="screenshots/04_09_product_under_review.webp" target="_blank">
+          <img src="screenshots/04_09_product_under_review.webp" alt="04_09_product_under_review.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#5: 05_09_product_approved.webp</div>
+        <a href="screenshots/05_09_product_approved.webp" target="_blank">
+          <img src="screenshots/05_09_product_approved.webp" alt="05_09_product_approved.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#6: 06_09_stock_and_pricing_entered.webp</div>
+        <a href="screenshots/06_09_stock_and_pricing_entered.webp" target="_blank">
+          <img src="screenshots/06_09_stock_and_pricing_entered.webp" alt="06_09_stock_and_pricing_entered.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#7: 07_09_stock_imeis_entered.webp</div>
+        <a href="screenshots/07_09_stock_imeis_entered.webp" target="_blank">
+          <img src="screenshots/07_09_stock_imeis_entered.webp" alt="07_09_stock_imeis_entered.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#8: 08_09_stock_and_imeis_submitted.webp</div>
+        <a href="screenshots/08_09_stock_and_imeis_submitted.webp" target="_blank">
+          <img src="screenshots/08_09_stock_and_imeis_submitted.webp" alt="08_09_stock_and_imeis_submitted.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#9: 09_09_listing_under_review.webp</div>
+        <a href="screenshots/09_09_listing_under_review.webp" target="_blank">
+          <img src="screenshots/09_09_listing_under_review.webp" alt="09_09_listing_under_review.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#10: 10_09_listing_approved.webp</div>
+        <a href="screenshots/10_09_listing_approved.webp" target="_blank">
+          <img src="screenshots/10_09_listing_approved.webp" alt="10_09_listing_approved.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#11: 11_09_stock_audit_D631673_10_stock_10_imeis.webp</div>
+        <a href="screenshots/11_09_stock_audit_D631673_10_stock_10_imeis.webp" target="_blank">
+          <img src="screenshots/11_09_stock_audit_D631673_10_stock_10_imeis.webp" alt="11_09_stock_audit_D631673_10_stock_10_imeis.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#12: 12_09_deletion_request_1_confirmation.webp</div>
+        <a href="screenshots/12_09_deletion_request_1_confirmation.webp" target="_blank">
+          <img src="screenshots/12_09_deletion_request_1_confirmation.webp" alt="12_09_deletion_request_1_confirmation.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#13: 13_09_deletion_request_1_submitted.webp</div>
+        <a href="screenshots/13_09_deletion_request_1_submitted.webp" target="_blank">
+          <img src="screenshots/13_09_deletion_request_1_submitted.webp" alt="13_09_deletion_request_1_submitted.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#14: 14_09_deletion_request_2_confirmation.webp</div>
+        <a href="screenshots/14_09_deletion_request_2_confirmation.webp" target="_blank">
+          <img src="screenshots/14_09_deletion_request_2_confirmation.webp" alt="14_09_deletion_request_2_confirmation.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#15: 15_09_deletion_request_2_submitted.webp</div>
+        <a href="screenshots/15_09_deletion_request_2_submitted.webp" target="_blank">
+          <img src="screenshots/15_09_deletion_request_2_submitted.webp" alt="15_09_deletion_request_2_submitted.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#16: 16_09_deletion_request_3_confirmation.webp</div>
+        <a href="screenshots/16_09_deletion_request_3_confirmation.webp" target="_blank">
+          <img src="screenshots/16_09_deletion_request_3_confirmation.webp" alt="16_09_deletion_request_3_confirmation.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#17: 17_09_deletion_request_3_submitted.webp</div>
+        <a href="screenshots/17_09_deletion_request_3_submitted.webp" target="_blank">
+          <img src="screenshots/17_09_deletion_request_3_submitted.webp" alt="17_09_deletion_request_3_submitted.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#18: 18_09_deletion_request_4_confirmation.webp</div>
+        <a href="screenshots/18_09_deletion_request_4_confirmation.webp" target="_blank">
+          <img src="screenshots/18_09_deletion_request_4_confirmation.webp" alt="18_09_deletion_request_4_confirmation.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#19: 19_09_deletion_request_4_submitted.webp</div>
+        <a href="screenshots/19_09_deletion_request_4_submitted.webp" target="_blank">
+          <img src="screenshots/19_09_deletion_request_4_submitted.webp" alt="19_09_deletion_request_4_submitted.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#20: 20_09_deletion_request_5_confirmation.webp</div>
+        <a href="screenshots/20_09_deletion_request_5_confirmation.webp" target="_blank">
+          <img src="screenshots/20_09_deletion_request_5_confirmation.webp" alt="20_09_deletion_request_5_confirmation.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#21: 21_09_deletion_request_5_submitted.webp</div>
+        <a href="screenshots/21_09_deletion_request_5_submitted.webp" target="_blank">
+          <img src="screenshots/21_09_deletion_request_5_submitted.webp" alt="21_09_deletion_request_5_submitted.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#22: 22_09_deletion_request_6_confirmation.webp</div>
+        <a href="screenshots/22_09_deletion_request_6_confirmation.webp" target="_blank">
+          <img src="screenshots/22_09_deletion_request_6_confirmation.webp" alt="22_09_deletion_request_6_confirmation.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#23: 23_09_deletion_request_6_submitted.webp</div>
+        <a href="screenshots/23_09_deletion_request_6_submitted.webp" target="_blank">
+          <img src="screenshots/23_09_deletion_request_6_submitted.webp" alt="23_09_deletion_request_6_submitted.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#24: 24_09_deletion_request_7_confirmation.webp</div>
+        <a href="screenshots/24_09_deletion_request_7_confirmation.webp" target="_blank">
+          <img src="screenshots/24_09_deletion_request_7_confirmation.webp" alt="24_09_deletion_request_7_confirmation.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#25: 25_09_deletion_request_7_submitted.webp</div>
+        <a href="screenshots/25_09_deletion_request_7_submitted.webp" target="_blank">
+          <img src="screenshots/25_09_deletion_request_7_submitted.webp" alt="25_09_deletion_request_7_submitted.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#26: 26_09_deletion_request_8_confirmation.webp</div>
+        <a href="screenshots/26_09_deletion_request_8_confirmation.webp" target="_blank">
+          <img src="screenshots/26_09_deletion_request_8_confirmation.webp" alt="26_09_deletion_request_8_confirmation.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#27: 27_09_deletion_request_8_submitted.webp</div>
+        <a href="screenshots/27_09_deletion_request_8_submitted.webp" target="_blank">
+          <img src="screenshots/27_09_deletion_request_8_submitted.webp" alt="27_09_deletion_request_8_submitted.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#28: 28_09_deletion_request_9_confirmation.webp</div>
+        <a href="screenshots/28_09_deletion_request_9_confirmation.webp" target="_blank">
+          <img src="screenshots/28_09_deletion_request_9_confirmation.webp" alt="28_09_deletion_request_9_confirmation.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#29: 29_09_deletion_request_9_submitted.webp</div>
+        <a href="screenshots/29_09_deletion_request_9_submitted.webp" target="_blank">
+          <img src="screenshots/29_09_deletion_request_9_submitted.webp" alt="29_09_deletion_request_9_submitted.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#30: 30_09_deletion_request_10_confirmation.webp</div>
+        <a href="screenshots/30_09_deletion_request_10_confirmation.webp" target="_blank">
+          <img src="screenshots/30_09_deletion_request_10_confirmation.webp" alt="30_09_deletion_request_10_confirmation.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#31: 31_09_deletion_request_10_submitted.webp</div>
+        <a href="screenshots/31_09_deletion_request_10_submitted.webp" target="_blank">
+          <img src="screenshots/31_09_deletion_request_10_submitted.webp" alt="31_09_deletion_request_10_submitted.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#32: 32_09_stock_audit_D631673_0_stock_10_imeis.webp</div>
+        <a href="screenshots/32_09_stock_audit_D631673_0_stock_10_imeis.webp" target="_blank">
+          <img src="screenshots/32_09_stock_audit_D631673_0_stock_10_imeis.webp" alt="32_09_stock_audit_D631673_0_stock_10_imeis.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#33: 33_09_requests_D631673_pending_10.webp</div>
+        <a href="screenshots/33_09_requests_D631673_pending_10.webp" target="_blank">
+          <img src="screenshots/33_09_requests_D631673_pending_10.webp" alt="33_09_requests_D631673_pending_10.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#34: 34_09_approval_confirmation.webp</div>
+        <a href="screenshots/34_09_approval_confirmation.webp" target="_blank">
+          <img src="screenshots/34_09_approval_confirmation.webp" alt="34_09_approval_confirmation.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#35: 35_09_requests_D631673_pending_0.webp</div>
+        <a href="screenshots/35_09_requests_D631673_pending_0.webp" target="_blank">
+          <img src="screenshots/35_09_requests_D631673_pending_0.webp" alt="35_09_requests_D631673_pending_0.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#36: 36_09_requests_D631673_pending_9.webp</div>
+        <a href="screenshots/36_09_requests_D631673_pending_9.webp" target="_blank">
+          <img src="screenshots/36_09_requests_D631673_pending_9.webp" alt="36_09_requests_D631673_pending_9.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#37: 37_09_requests_D631673_pending_8.webp</div>
+        <a href="screenshots/37_09_requests_D631673_pending_8.webp" target="_blank">
+          <img src="screenshots/37_09_requests_D631673_pending_8.webp" alt="37_09_requests_D631673_pending_8.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#38: 38_09_requests_D631673_pending_7.webp</div>
+        <a href="screenshots/38_09_requests_D631673_pending_7.webp" target="_blank">
+          <img src="screenshots/38_09_requests_D631673_pending_7.webp" alt="38_09_requests_D631673_pending_7.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#39: 39_09_requests_D631673_pending_6.webp</div>
+        <a href="screenshots/39_09_requests_D631673_pending_6.webp" target="_blank">
+          <img src="screenshots/39_09_requests_D631673_pending_6.webp" alt="39_09_requests_D631673_pending_6.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#40: 40_09_requests_D631673_pending_5.webp</div>
+        <a href="screenshots/40_09_requests_D631673_pending_5.webp" target="_blank">
+          <img src="screenshots/40_09_requests_D631673_pending_5.webp" alt="40_09_requests_D631673_pending_5.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#41: 41_09_stock_audit_D631673_0_stock_5_imeis.webp</div>
+        <a href="screenshots/41_09_stock_audit_D631673_0_stock_5_imeis.webp" target="_blank">
+          <img src="screenshots/41_09_stock_audit_D631673_0_stock_5_imeis.webp" alt="41_09_stock_audit_D631673_0_stock_5_imeis.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#42: 42_09_rejection_confirmation.webp</div>
+        <a href="screenshots/42_09_rejection_confirmation.webp" target="_blank">
+          <img src="screenshots/42_09_rejection_confirmation.webp" alt="42_09_rejection_confirmation.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#43: 43_09_requests_D631673_pending_4.webp</div>
+        <a href="screenshots/43_09_requests_D631673_pending_4.webp" target="_blank">
+          <img src="screenshots/43_09_requests_D631673_pending_4.webp" alt="43_09_requests_D631673_pending_4.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#44: 44_09_requests_D631673_pending_3.webp</div>
+        <a href="screenshots/44_09_requests_D631673_pending_3.webp" target="_blank">
+          <img src="screenshots/44_09_requests_D631673_pending_3.webp" alt="44_09_requests_D631673_pending_3.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#45: 45_09_requests_D631673_pending_2.webp</div>
+        <a href="screenshots/45_09_requests_D631673_pending_2.webp" target="_blank">
+          <img src="screenshots/45_09_requests_D631673_pending_2.webp" alt="45_09_requests_D631673_pending_2.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#46: 46_09_requests_D631673_pending_1.webp</div>
+        <a href="screenshots/46_09_requests_D631673_pending_1.webp" target="_blank">
+          <img src="screenshots/46_09_requests_D631673_pending_1.webp" alt="46_09_requests_D631673_pending_1.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#47: 47_09_stock_audit_D631673_5_stock_5_imeis.webp</div>
+        <a href="screenshots/47_09_stock_audit_D631673_5_stock_5_imeis.webp" target="_blank">
+          <img src="screenshots/47_09_stock_audit_D631673_5_stock_5_imeis.webp" alt="47_09_stock_audit_D631673_5_stock_5_imeis.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#48: 48_09_stock_audit_D631673_0_stock_0_imeis.webp</div>
+        <a href="screenshots/48_09_stock_audit_D631673_0_stock_0_imeis.webp" target="_blank">
+          <img src="screenshots/48_09_stock_audit_D631673_0_stock_0_imeis.webp" alt="48_09_stock_audit_D631673_0_stock_0_imeis.webp" loading="lazy" />
+        </a>
+      </div>
+    
+
+      <div class="card screenshot-card">
+        <div class="card-header">#49: 49_deleted_product_D631673.webp</div>
+        <a href="screenshots/49_deleted_product_D631673.webp" target="_blank">
+          <img src="screenshots/49_deleted_product_D631673.webp" alt="49_deleted_product_D631673.webp" loading="lazy" />
+        </a>
+      </div>
+    </div>
+    </div>
+  </div>
+</body>
+</html>

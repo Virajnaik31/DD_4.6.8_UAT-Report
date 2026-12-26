@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>manageLP1 - Test Report</title>
+  <style>
+    :root {
+      --bg: #090d16;
+      --card-bg: #111827;
+      --border: #1f2937;
+      --text: #f9fafb;
+      --text-muted: #9ca3af;
+      --accent: #38bdf8;
+      --pass: #10b981;
+      --fail: #ef4444;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 32px 24px;
+    }
+    .container { max-width: 1200px; margin: 0 auto; }
+    .header {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+    .title { font-size: 22px; font-weight: 700; margin: 0; }
+    .badge {
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      background: rgba(16, 185, 129, 0.15);
+      color: var(--pass);
+      border: 1px solid var(--pass);
+    }
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .metric-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .metric-label { font-size: 12px; color: var(--text-muted); text-transform: uppercase; margin-bottom: 4px; }
+    .metric-value { font-size: 20px; font-weight: 700; color: var(--accent); }
+    .section {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+    .section-title { font-size: 16px; font-weight: 600; margin: 0 0 16px 0; color: var(--accent); }
+    .error-box {
+      background: rgba(239, 68, 68, 0.08);
+      border: 1px solid var(--fail);
+      border-radius: 8px;
+      padding: 16px;
+      font-family: monospace;
+      font-size: 13px;
+      color: #fca5a5;
+      overflow-x: auto;
+      white-space: pre-wrap;
+    }
+    .video-container {
+      background: #000;
+      border-radius: 8px;
+      overflow: hidden;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    video { width: 100%; height: auto; display: block; }
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 16px;
+    }
+    .gallery-item {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      background: #0d131f;
+      cursor: pointer;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .gallery-item:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+    .gallery-item img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      display: block;
+    }
+    .gallery-label {
+      padding: 10px 12px;
+      font-size: 12px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .nav-links {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .nav-links a {
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+    }
+    .nav-links a:hover { text-decoration: underline; }
+    .lightbox {
+      display: none;
+      position: fixed;
+      z-index: 9999;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.85);
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+    }
+    .lightbox.active { display: flex; }
+    .lightbox-content { max-width: 90%; max-height: 85%; }
+    .lightbox-content img { max-width: 100%; max-height: 80vh; border-radius: 6px; box-shadow: 0 4px 20px rgba(0,0,0,0.5); }
+    .lightbox-caption { color: #fff; margin-top: 12px; font-size: 14px; text-align: center; }
+    .lightbox-close { position: absolute; top: 20px; right: 30px; color: #fff; font-size: 32px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="nav-links">
+      <a href="../../../index.html">🏠 Back to Master Dashboard</a>
+    </div>
+
+    <div class="header">
+      <div>
+        <h1 class="title">test</h1>
+        <p style="color: var(--text-muted); font-size: 13px; margin: 4px 0 0 0;">Module: <strong>CMT\manageLP</strong> | Spec: <code>manageLP1.spec.ts</code></p>
+      </div>
+      <span class="badge">PASSED</span>
+    </div>
+
+    <div class="metrics">
+      <div class="metric-card">
+        <div class="metric-label">Duration</div>
+        <div class="metric-value">0.0s</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Screenshots</div>
+        <div class="metric-value">36</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Video Recording</div>
+        <div class="metric-value">Available</div>
+      </div>
+    </div>
+
+    
+
+    
+
+    
+    <div class="section">
+      <h2 class="section-title">🎥 Video Recording</h2>
+      <div class="video-container">
+        <video controls autoplay muted>
+          <source src="videos/manageLP1_video.webm" type="video/webm">
+          Your browser does not support the video tag.
+        </video>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2 class="section-title">📸 Captured Screenshots (36)</h2>
+      
+      <div class="gallery">
+        
+          <div class="gallery-item" onclick="openLightbox('screenshots/01_cmt_create_reg_category_form_filled.webp', '01_cmt_create_reg_category_form_filled.webp')">
+            <img src="screenshots/01_cmt_create_reg_category_form_filled.webp" alt="01_cmt_create_reg_category_form_filled.webp" loading="lazy" />
+            <div class="gallery-label">01_cmt_create_reg_category_form_filled.webp</div>
+          </div>
+          <div class="gallery-item" onclick="openLightbox('screenshots/02_cmt_create_reg_category_success_popup.webp', '02_cmt_create_reg_category_success_popup.webp')">
+            <img src="screenshots/02_cmt_create_reg_category_success_popup.webp" alt="02_cmt_create_reg_category_success_popup.webp" loading="lazy" />
+            <div class="gallery-label">02_cmt_create_reg_category_success_popup.webp</div>
+          </div>
+          <div class="gallery-item" onclick="openLightbox('screenshots/03_approver_search_registration_category.webp', '03_approver_search_registration_category.webp')">
+            <img src="screenshots/03_approver_search_registration_category.webp" alt="03_approver_search_registration_category.webp" loading="lazy" />
+            <div class="gallery-label">03_approver_search_registration_category.webp</div>
+          </div>
+          <div class="gallery-item" onclick="openLightbox('screenshots/04_approver_remarks_registration_category.webp', '04_approver_remarks_registration_category.webp')">
+            <img src="screenshots/04_approver_remarks_registration_category.webp" alt="04_approver_remarks_registration_category.webp" loading="lazy" />
+            <div class="gallery-label">04_approver_remarks_registration_category.webp</div>
+          </div>
+          <div class="gallery-item" onclick="openLightbox('screenshots/05_approver_accept_registration_category_success_popup.webp', '05_approver_accept_registration_category_success_popup.webp')">
+            <img src="screenshots/05_approver_accept_registration_category_success_popup.webp" alt="05_approver_accept_registration_category_success_popup.webp" loading="lazy" />
+            <div class="gallery-label">05_approver_accept_registration_category_success_popup.webp</div>
+          </div>
+          <div class="gallery-item" onclick="openLightbox('screenshots/06_cmt_create_main_banner_form_filled.webp', '06_cmt_create_main_banner_form_filled.webp')">
+            <img src="screenshots/06_cmt_create_main_banner_form_filled.webp" alt="06_cmt_create_main_banner_form_filled.webp" loading="lazy" />
+            <div class="gallery-label">06_cmt_create_main_banner_form_filled.webp</div>
+          </div>
+          <div class="gallery-item" onclick="openLightbox('screenshots/07_cmt_create_main_banner_success.webp', '07_cmt_create_main_banner_success.webp')">
+            <img src="screenshots/07_cmt_create_main_banner_success.webp" alt="07_cmt_create_main_banner_success.webp" loading="lazy" />
+            <div class="gallery-label">07_cmt_create_main_banner_success.webp</div>
+          </div>
+          <div class="gallery-item" onclick="openLightbox('screenshots/08_approver_search_main_banner.webp', '08_approver_search_main_banner.webp')">
+            <img src="screenshots/08_approver_search_main_banner.webp" alt="08_approver_search_main_banner.webp" loading="lazy" />
+            <div class="gallery-label">08_approver_search_main_banner.webp</div>
+          </div>
+          <div class="gallery-item" onclick="openLightbox('screenshots/09_approver_main_banner_remarks_filled.webp', '09_approver_main_banner_remarks_filled.webp')">
+            <img src="screenshots/09_approver_main_banner_remarks_filled.webp" alt="09_approver_main_banner_remarks_filled.webp" loading="lazy" />
+            <div class="gallery-label">09_approver_main_banner_remarks_filled.webp</div>
+          </div>
+          <div class="gallery-item" onclick="openLightbox('screenshots/10_approver_accept_main_banner_success.webp', '10_approver_accept_main_banner_success.webp')">
+            <img src="screenshots/10_approver_accept_main_banner_success.webp" alt="10_approver_accept_main_banner_success.webp" loading="lazy" />
+            <div class="gallery-label">10_approver_accept_main_banner_success.webp</div>
+          </div>
+          <div class="gallery-item" onclick="openLightbox('screenshots/11_cmt_create_icon_form_filled.webp', '11_cmt_create_icon_form_filled.webp')">
+            <img src="screenshots/11_cmt_create_icon_form_filled.webp" alt="11_cmt_create_icon_form_filled.webp" loading="lazy" />
+            <div class="gallery-label">11_cmt_create_icon_form_filled.webp</div>
+          </div>
+          <div class="gallery-item" onclick="openLightbox('screenshots/12_cmt_create_icon_success.webp', '12_cmt_create_icon_success.webp')">
+            <img src="screenshots/12_cmt_create_icon_success.webp" alt="12_cmt_create_icon_success.webp" loading="lazy" />
+            <div class="gallery-label">12_cmt_create_icon_success.webp</div>
+          </div>
+          <div class="gallery-item" onclick="openLightbox('screenshots/13_approver_search_icon.webp', '13_approver_search_icon.webp')">
+            <img src="screenshots/13_approver_search_icon.webp" alt="13_approver_search_icon.webp" loading="lazy" />
+            <div class="gallery-label">13_approver_search_icon.webp</div>
+          </div>
+          <div class="gallery-item" onclick="openLightbox('screenshots/14_approver_icon_remarks_filled.webp', '14_approver_icon_remarks_filled.webp')">
+            <img src="screenshots/14_approver_icon_remarks_filled.webp" alt="14_approver_icon_remarks_filled.webp" loading="lazy" />
+            <div class="gallery-label">14_approver_icon_remarks_filled.webp</div>
+          </div>
+          <div class="gallery-item" onclick="openLightbox('screenshots/15_approver_accept_icon_success.webp', '15_approver_accept_icon_success.webp')">
+            <img src="screenshots/15_approver_accept_icon_success.webp" alt="15_approver_accept_icon_success.webp" loading="lazy" />
+            <div class="gallery-label">15_approver_accept_icon_success.webp</div>
+          </div>
+          <div class="gallery-item" onclick="openLightbox('screenshots/16_cmt_create_banner_scroll1_form_filled.webp', '16_cmt_create_banner_scroll1_form_filled.webp')">
+            <img src="screenshots/16_cmt_create_banner_scroll1_form_filled.webp" alt="16_cmt_create_banner_scroll1_form_filled.webp" loading="lazy" />
+            <div class="gallery-label">16_cmt_create_banner_scroll1_form_filled.webp</div>
+          </div>
+          <div class="gallery-item" onclick="openLightbox('screenshots/17_cmt_create_banner_scroll1_success.webp', '17_cmt_create_banner_scroll1_success.webp')">
+            <img src="screenshots/17_cmt_create_banner_scroll1_success.webp" alt="17_cmt_create_banner_scroll1_success.webp" loading="lazy" />
+            <div class="gallery-label">17_cmt_create_banner_scroll1_success.webp</div>
+          </div>
+          <div class="gallery-item" onclick="openLightbox('screenshots/18_cmt_create_banner_scroll2_form_filled.webp', '18_cmt_create_banner_scroll2_form_filled.webp')">
+            <img src="screenshots/18_cmt_create_banner_scroll2_form_filled.webp" alt="18_cmt_create_banner_scroll2_form_filled.webp" loading="lazy" />
+            <div class="gallery-label">18_cmt_create_banner_scroll2_form_filled.webp</div>
+          </div>
+          <div class="gallery-item" onclick="openLightbox('screenshots/19_cmt_create_banner_scroll2_success.webp', '19_cmt_create_banner_scroll2_success.webp')">
+            <img src="screenshots/19_cmt_create_banner_scroll2_success.webp" alt="19_cmt_create_banner_scroll2_success.webp" loading="lazy" />
+            <div class="gallery-label">19_cmt_create_banner_scroll2_success.webp</div>
+          </div>
+          <div class="gallery-item" onclick="openLightbox('screenshots/20_cmt_create_top_brands_form_filled.webp', '20_cmt_create_top_brands_form_filled.webp')">
+            <img src="screenshots/20_cmt_create_top_brands_form_filled.webp" alt="20_cmt_create_top_brands_form_filled.webp" loading="lazy" />
+            <div class="gallery-label">20_cmt_create_top_brands_form_filled.webp</div>
+          </div>
+          <div class="gallery-item" onclick="openLightbox('screenshots/21_cmt_create_top_brands_success.webp', '21_cmt_create_top_brands_success.webp')">
+            <img src="screenshots/21_cmt_create_top_brands_success.webp" alt="21_cmt_create_top_brands_success.webp" loading="lazy" />
+            <div class="gallery-label">21_cmt_create_top_brands_success.webp</div>
+          </div>
+          <div class="gallery-item" onclick="openLightbox('screenshots/22_cmt_create_upcoming_banner_form_filled.webp', '22_cmt_create_upcoming_banner_form_filled.webp')">
+            <img src="screenshots/22_cmt_create_upcoming_banner_form_filled.webp" alt="22_cmt_create_upcoming_banner_form_filled.webp" loading="lazy" />
+            <div class="gallery-label">22_cmt_create_upcoming_banner_form_filled.webp</div>
+          </div>
+          <div class="gallery-item" onclick="openLightbox('screenshots/23_cmt_create_upcoming_banner_success.webp', '23_cmt_create_upcoming_banner_success.webp')">
+            <img src="screenshots/23_cmt_create_upcoming_banner_success.webp" alt="23_cmt_create_upcoming_banner_success.webp" loading="lazy" />
+            <div class="gallery-label">23_cmt_create_upcoming_banner_success.webp</div>
+          </div>
+          <div class="gallery-item" onclick="openLightbox('screenshots/24_approver_search_upcoming_banner.webp', '24_approver_search_upcoming_banner.webp')">
+            <img src="screenshots/24_approver_search_upcoming_banner.webp" alt="24_approver_search_upcoming_banner.webp" loading="lazy" />
+            <div class="gallery-label">24_approver_search_upcoming_banner.webp</div>
+          </div>
+          <div class="gallery-item" onclick="openLightbox('screenshots/25_approver_upcoming_banner_remarks_filled.webp', '25_approver_upcoming_banner_remarks_filled.webp')">
+            <img src="screenshots/25_approver_upcoming_banner_remarks_filled.webp" alt="25_approver_upcoming_banner_remarks_filled.webp" loading="lazy" />
+            <div class="gallery-label">25_approver_upcoming_banner_remarks_filled.webp</div>
+          </div>
+          <div class="gallery-item" onclick="openLightbox('screenshots/26_approver_accept_upcoming_banner_success.webp', '26_approver_accept_upcoming_banner_success.webp')">
+            <img src="screenshots/26_approver_accept_upcoming_banner_success.webp" alt="26_approver_accept_upcoming_banner_success.webp" loading="lazy" />
+            <div class="gallery-label">26_approver_accept_upcoming_banner_success.webp</div>
+          </div>
+          <div class="gallery-item" onclick="openLightbox('screenshots/27_approver_search_top_brands.webp', '27_approver_search_top_brands.webp')">
+            <img src="screenshots/27_approver_search_top_brands.webp" alt="27_approver_search_top_brands.webp" loading="lazy" />
+            <div class="gallery-label">27_approver_search_top_brands.webp</div>
+          </div>
+          <div class="gallery-item" onclick="openLightbox('screenshots/28_approver_top_brands_remarks_filled.webp', '28_approver_top_brands_remarks_filled.webp')">
+            <img src="screenshots/28_approver_top_brands_remarks_filled.webp" alt="28_approver_top_brands_remarks_filled.webp" loading="lazy" />
+            <div class="gallery-label">28_approver_top_brands_remarks_filled.webp</div>
+          </div>
+          <div class="gallery-item" onclick="openLightbox('screenshots/29_approver_accept_top_brands_success.webp', '29_approver_accept_top_brands_success.webp')">
+            <img src="screenshots/29_approver_accept_top_brands_success.webp" alt="29_approver_accept_top_brands_success.webp" loading="lazy" />
+            <div class="gallery-label">29_approver_accept_top_brands_success.webp</div>
+          </div>
+          <div class="gallery-item" onclick="openLightbox('screenshots/30_approver_search_banner_scroll1.webp', '30_approver_search_banner_scroll1.webp')">
+            <img src="screenshots/30_approver_search_banner_scroll1.webp" alt="30_approver_search_banner_scroll1.webp" loading="lazy" />
+            <div class="gallery-label">30_approver_search_banner_scroll1.webp</div>
+          </div>
+          <div class="gallery-item" onclick="openLightbox('screenshots/31_approver_banner_scroll1_remarks_filled.webp', '31_approver_banner_scroll1_remarks_filled.webp')">
+            <img src="screenshots/31_approver_banner_scroll1_remarks_filled.webp" alt="31_approver_banner_scroll1_remarks_filled.webp" loading="lazy" />
+            <div class="gallery-label">31_approver_banner_scroll1_remarks_filled.webp</div>
+          </div>
+          <div class="gallery-item" onclick="openLightbox('screenshots/32_approver_accept_banner_scroll1_success.webp', '32_approver_accept_banner_scroll1_success.webp')">
+            <img src="screenshots/32_approver_accept_banner_scroll1_success.webp" alt="32_approver_accept_banner_scroll1_success.webp" loading="lazy" />
+            <div class="gallery-label">32_approver_accept_banner_scroll1_success.webp</div>
+          </div>
+          <div class="gallery-item" onclick="openLightbox('screenshots/33_approver_search_banner_scroll2.webp', '33_approver_search_banner_scroll2.webp')">
+            <img src="screenshots/33_approver_search_banner_scroll2.webp" alt="33_approver_search_banner_scroll2.webp" loading="lazy" />
+            <div class="gallery-label">33_approver_search_banner_scroll2.webp</div>
+          </div>
+          <div class="gallery-item" onclick="openLightbox('screenshots/34_approver_banner_scroll2_remarks_filled.webp', '34_approver_banner_scroll2_remarks_filled.webp')">
+            <img src="screenshots/34_approver_banner_scroll2_remarks_filled.webp" alt="34_approver_banner_scroll2_remarks_filled.webp" loading="lazy" />
+            <div class="gallery-label">34_approver_banner_scroll2_remarks_filled.webp</div>
+          </div>
+          <div class="gallery-item" onclick="openLightbox('screenshots/35_approver_accept_banner_scroll2_success.webp', '35_approver_accept_banner_scroll2_success.webp')">
+            <img src="screenshots/35_approver_accept_banner_scroll2_success.webp" alt="35_approver_accept_banner_scroll2_success.webp" loading="lazy" />
+            <div class="gallery-label">35_approver_accept_banner_scroll2_success.webp</div>
+          </div>
+          <div class="gallery-item" onclick="openLightbox('screenshots/36_cmt_verify_all_lp_sections.webp', '36_cmt_verify_all_lp_sections.webp')">
+            <img src="screenshots/36_cmt_verify_all_lp_sections.webp" alt="36_cmt_verify_all_lp_sections.webp" loading="lazy" />
+            <div class="gallery-label">36_cmt_verify_all_lp_sections.webp</div>
+          </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="lightbox" class="lightbox" onclick="closeLightbox(event)">
+    <span class="lightbox-close">&times;</span>
+    <div class="lightbox-content">
+      <img id="lightbox-img" src="" alt="" />
+      <div id="lightbox-caption" class="lightbox-caption"></div>
+    </div>
+  </div>
+
+  <script>
+    function openLightbox(src, caption) {
+      const lb = document.getElementById('lightbox');
+      const img = document.getElementById('lightbox-img');
+      const cap = document.getElementById('lightbox-caption');
+      img.src = src;
+      cap.textContent = caption;
+      lb.classList.add('active');
+    }
+
+    function closeLightbox(e) {
+      if (e.target.id === 'lightbox' || e.target.classList.contains('lightbox-close')) {
+        document.getElementById('lightbox').classList.remove('active');
+      }
+    }
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        document.getElementById('lightbox').classList.remove('active');
+      }
+    });
+  </script>
+</body>
+</html>
