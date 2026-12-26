@@ -954,7 +954,7 @@ html, body {
 }
 
 .kpi-value {
-  font-size: 1.65rem;
+  font-size: 1.42rem;
   font-weight: 800;
   letter-spacing: -0.03em;
   color: #fff;
@@ -970,7 +970,7 @@ html, body {
 /* Middle Analytics Grid */
 .overview-grid-main {
   display: grid;
-  grid-template-columns: minmax(300px, 0.85fr) minmax(420px, 1.45fr);
+  grid-template-columns: minmax(330px, 0.92fr) minmax(420px, 1.38fr);
   gap: 12px;
 }
 
@@ -1014,20 +1014,20 @@ html, body {
 }
 
 /* Interactive SVG Donut */
-.donut-wrap {
+  .donut-wrap {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 24px;
+  gap: 16px;
   flex: 1;
-  flex-wrap: wrap;
-  padding: 4px 0;
+  flex-wrap: nowrap;
+  padding: 2px 0;
 }
 
 .donut-svg-box {
   position: relative;
-  width: 172px;
-  height: 172px;
+  width: 146px;
+  height: 146px;
   flex-shrink: 0;
 }
 
@@ -2096,9 +2096,18 @@ html, body {
 }
 .toast.show { opacity: 1; transform: translateY(0); }
 
+.history-control {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.history-control[hidden] { display: none !important; }
+
 /* Responsive Breakpoints */
-@media (max-width: 1380px) {
-  :root { --sidebar-width: 300px; }
+@media (max-width: 1180px) {
+  :root { --sidebar-width: 290px; }
   .overview-metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .brand-info .tag-version { display: none; }
 }
@@ -2162,7 +2171,7 @@ html, body {
       <aside class="reports-sidebar" id="reportsSidebar">
         <div class="sidebar-filter-bar">
           <div class="search-box" id="searchBox">
-            <svg class="search-icon" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 14z"/></svg>
+            <svg class="search-icon" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5A6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5S14 7.01 14 9.5S11.99 14 9.5 14z"/></svg>
             <input type="text" id="searchInput" class="search-input" placeholder="Search tests, specs, errors...">
             <span class="search-kbd">/</span>
             <button type="button" class="search-clear-btn" id="searchClearBtn" aria-label="Clear search">&times;</button>
@@ -2200,7 +2209,7 @@ html, body {
             </div>
           </div>
 
-          <label id="historyControl" hidden style="font-size:0.72rem;color:var(--text-muted);display:flex;gap:6px;align-items:center;">
+          <label id="historyControl" hidden class="history-control">
             <input type="checkbox" id="includeHistory"> Show earlier runs
           </label>
         </div>
@@ -2566,13 +2575,13 @@ html, body {
     `;
 
     // Donut SVG geometry
-    const radius = 64;
+    const radius = 56;
     const circ = 2 * Math.PI * radius;
     const statuses = ['PASSED', 'FAILED', 'SKIPPED', 'TIMEDOUT', 'BLOCKED', 'INTERRUPTED', 'UNKNOWN'].filter(s => totals[s]);
     let offset = 0;
     const donutSegs = statuses.map(st => {
       const len = total ? (totals[st] / total) * circ : 0;
-      const seg = `<circle class="donut-seg" cx="86" cy="86" r="${radius}" stroke="${statusColors[st]}"
+      const seg = `<circle class="donut-seg" cx="73" cy="73" r="${radius}" stroke="${statusColors[st]}"
         stroke-dasharray="${Math.max(len - 1.2, 0.5)} ${circ}" stroke-dashoffset="${-offset}"
         data-folder="ALL" data-status="${st}"
         data-tip-title="${statusLabels[st]}" data-tip-val="${formatCount(totals[st])} (${share(totals[st])})" />`;
@@ -2656,7 +2665,7 @@ html, body {
           </div>
           <div class="donut-wrap">
             <div class="donut-svg-box">
-              <svg viewBox="0 0 172 172">${donutSegs}</svg>
+              <svg viewBox="0 0 146 146">${donutSegs}</svg>
               <div class="donut-center" id="donutCenter">
                 <strong>${passRate}</strong>
                 <span>Pass rate</span>
@@ -3048,13 +3057,13 @@ html, body {
             <h2>${escapeHtml(report.title || report.name)}</h2>
             <div class="detail-spec-row">
               <span class="detail-spec-path">📄 ${escapeHtml(report.spec_file)}</span>
-              <button type="button" class="copy-mini-btn" onclick="copyText(${JSON.stringify(report.spec_file || '')}, 'Spec path copied')">Copy path</button>
+              <button type="button" class="copy-mini-btn" data-copy-text="${escapeHtml(report.spec_file || '')}">Copy path</button>
             </div>
           </div>
           <div class="header-actions-group">
             <button type="button" class="btn-action btn-secondary-action" onclick="window._navReport(-1)" title="Previous test (↑)">◀ Prev</button>
             <button type="button" class="btn-action btn-secondary-action" onclick="window._navReport(1)" title="Next test (↓)">Next ▶</button>
-            ${report.summary_url ? `<button type="button" class="btn-action btn-primary-action" onclick="window.openSummaryModal(${JSON.stringify(report.summary_url)}, ${JSON.stringify(report.title || report.name)})">📋 Summary</button>` : ''}
+            ${report.summary_url ? `<button type="button" class="btn-action btn-primary-action" data-summary-url="${escapeHtml(report.summary_url)}" data-summary-title="${escapeHtml(report.title || report.name)}">📋 Summary</button>` : ''}
             ${screenshots.length ? `<button type="button" class="btn-action btn-secondary-action" onclick="switchViewModeAndScroll('gallery')">📸 Gallery (${screenshots.length})</button>` : ''}
           </div>
         </div>
@@ -3219,7 +3228,26 @@ html, body {
   window._navReport = stepAdjacentReport;
 
   window.copyText = function (text, msg) {
-    navigator.clipboard?.writeText(text).then(() => showToast(msg || 'Copied!')).catch(() => showToast('Copy failed'));
+    const fallback = () => {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        const ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast(ok ? (msg || 'Copied!') : 'Copy failed');
+      } catch {
+        showToast('Copy failed');
+      }
+    };
+    if (navigator.clipboard?.writeText) {
+      navigator.clipboard.writeText(text).then(() => showToast(msg || 'Copied!')).catch(fallback);
+    } else {
+      fallback();
+    }
   };
 
   window.toggleStepNode = function (headerEl) {
@@ -3323,6 +3351,7 @@ html, body {
       const resp = await fetch(absUrl);
       if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
       let html = await resp.text();
+      html = html.replace(/\x1b\[[0-9;]*m/g, '');
       const baseTag = `<base href="${dirUrl}">`;
       if (/<head[^>]*>/i.test(html)) html = html.replace(/<head([^>]*)>/i, `<head$1>${baseTag}`);
       else html = baseTag + html;
@@ -3527,6 +3556,14 @@ html, body {
         e.preventDefault();
         selectReport(card.dataset.id);
       }
+    });
+
+    // Delegated actions inside Detail Panel (safe against quotes/special chars)
+    el.detailContent.addEventListener('click', e => {
+      const sumBtn = e.target.closest('[data-summary-url]');
+      if (sumBtn) return window.openSummaryModal(sumBtn.dataset.summaryUrl, sumBtn.dataset.summaryTitle);
+      const copyBtn = e.target.closest('[data-copy-text]');
+      if (copyBtn) return window.copyText(copyBtn.dataset.copyText, 'Spec path copied');
     });
 
     // Lightbox events
